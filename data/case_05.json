@@ -1,0 +1,558 @@
+{
+  "id": "case_05",
+  "number": 5,
+  "difficulty": "Hard",
+  "title": "The Retargeting Mirage",
+  "company": "Vela Home Goods",
+  "channel_focus": "Display Retargeting & Incrementality",
+  "budget_at_stake": 85000,
+  "target_time_sec": 420,
+  "surface_illusion": "Display retargeting claims credit for 40% of monthly revenue at 8.0x ROAS.",
+  "conflict_cards": [
+    {
+      "source": "Display DSP QBR",
+      "metric": "$160k/mo (40% of store)",
+      "tone": "warn",
+      "note": "95% from 1-day view-through (0 clicks)"
+    },
+    {
+      "source": "TX/OH Geo-Holdout",
+      "metric": "$1,251/1k sess at $0 spend",
+      "tone": "danger",
+      "note": "Zero revenue drop when paused W47\u201348"
+    },
+    {
+      "source": "Buyer Journeys",
+      "metric": "94.2% entered Direct/Email",
+      "tone": "ok",
+      "note": "Served 14.3 unclicked banners/24h"
+    }
+  ],
+  "brief": {
+    "channel_name": "Exec Memo \u00b7 Q1 DSP Renewal",
+    "platform": "Email",
+    "timestamp": "Dec 01, 2026 \u00b7 02:15 PM",
+    "stakes": "$85,000/mo Display Retargeting contract renewal",
+    "messages": [
+      {
+        "sender": "Rachel Sterling",
+        "role": "Display DSP Account Director",
+        "avatar": "RS",
+        "time": "02:15 PM",
+        "text": "Our QBR numbers speak for themselves: Display Retargeting drove $160,000 this month \u2014 40% of Vela's entire store revenue at an 8.0x ROAS! Signing the $85,000/mo Q1 expansion locks in priority inventory."
+      },
+      {
+        "sender": "Devon Brooks",
+        "role": "Head of Finance",
+        "avatar": "DB",
+        "time": "02:28 PM",
+        "text": "Hold on. We ran a 2-week Geo-Holdout test in Texas & Ohio where we shut off Display completely. Funny how those numbers didn't make it into the vendor's deck. Audit the attribution split and holdout before I sign."
+      }
+    ]
+  },
+  "tabs": [
+    {
+      "id": "ad_platform",
+      "label": "DSP Attribution",
+      "table_name": "ad_platform",
+      "description": "Weekly Display Retargeting credit split by View-Through (1-Day) vs. Click-Through (7-Day).",
+      "filter_col": "attribution_type",
+      "chart": {
+        "type": "bar",
+        "title": "W48 Attributed Revenue: View-Through vs. Click-Through ($)",
+        "x_key": "attribution_type",
+        "y_key": "attributed_revenue",
+        "filter": {
+          "week": "2026-W48"
+        },
+        "color": "var(--chart-1)"
+      },
+      "columns": [
+        {
+          "key": "week",
+          "label": "Week",
+          "type": "text"
+        },
+        {
+          "key": "attribution_type",
+          "label": "Attribution Type",
+          "type": "text"
+        },
+        {
+          "key": "impressions",
+          "label": "Impressions",
+          "type": "number"
+        },
+        {
+          "key": "clicks",
+          "label": "Clicks",
+          "type": "number"
+        },
+        {
+          "key": "attributed_orders",
+          "label": "Orders",
+          "type": "number"
+        },
+        {
+          "key": "attributed_revenue",
+          "label": "Attributed Rev",
+          "type": "currency"
+        },
+        {
+          "key": "share_of_retargeting_pct",
+          "label": "Share %",
+          "type": "percent"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c5_ad_2026-W45_vta",
+          "week": "2026-W45",
+          "attribution_type": "View-Through (1-Day)",
+          "impressions": 420000,
+          "clicks": 0,
+          "attributed_orders": 190,
+          "attributed_revenue": 38000,
+          "share_of_retargeting_pct": 95.0
+        },
+        {
+          "_id": "c5_ad_2026-W45_cta",
+          "week": "2026-W45",
+          "attribution_type": "Click-Through (7-Day)",
+          "impressions": 420000,
+          "clicks": 840,
+          "attributed_orders": 10,
+          "attributed_revenue": 2000,
+          "share_of_retargeting_pct": 5.0
+        },
+        {
+          "_id": "c5_ad_2026-W46_vta",
+          "week": "2026-W46",
+          "attribution_type": "View-Through (1-Day)",
+          "impressions": 420000,
+          "clicks": 0,
+          "attributed_orders": 190,
+          "attributed_revenue": 38000,
+          "share_of_retargeting_pct": 95.0
+        },
+        {
+          "_id": "c5_ad_2026-W46_cta",
+          "week": "2026-W46",
+          "attribution_type": "Click-Through (7-Day)",
+          "impressions": 420000,
+          "clicks": 840,
+          "attributed_orders": 10,
+          "attributed_revenue": 2000,
+          "share_of_retargeting_pct": 5.0
+        },
+        {
+          "_id": "c5_ad_2026-W47_vta",
+          "week": "2026-W47",
+          "attribution_type": "View-Through (1-Day)",
+          "impressions": 420000,
+          "clicks": 0,
+          "attributed_orders": 190,
+          "attributed_revenue": 38000,
+          "share_of_retargeting_pct": 95.0
+        },
+        {
+          "_id": "c5_ad_2026-W47_cta",
+          "week": "2026-W47",
+          "attribution_type": "Click-Through (7-Day)",
+          "impressions": 420000,
+          "clicks": 840,
+          "attributed_orders": 10,
+          "attributed_revenue": 2000,
+          "share_of_retargeting_pct": 5.0
+        },
+        {
+          "_id": "c5_ad_2026-W48_vta",
+          "week": "2026-W48",
+          "attribution_type": "View-Through (1-Day)",
+          "impressions": 420000,
+          "clicks": 0,
+          "attributed_orders": 190,
+          "attributed_revenue": 38000,
+          "share_of_retargeting_pct": 95.0
+        },
+        {
+          "_id": "c5_ad_2026-W48_cta",
+          "week": "2026-W48",
+          "attribution_type": "Click-Through (7-Day)",
+          "impressions": 420000,
+          "clicks": 840,
+          "attributed_orders": 10,
+          "attributed_revenue": 2000,
+          "share_of_retargeting_pct": 5.0
+        }
+      ]
+    },
+    {
+      "id": "web_analytics",
+      "label": "Geo-Holdout Test",
+      "table_name": "web_analytics",
+      "description": "2-week incrementality test: TX & OH paused Display completely in W47\u2013W48.",
+      "filter_col": "region_group",
+      "chart": {
+        "type": "dual_line",
+        "title": "Revenue per 1k Sessions: Active Control vs. Paused Holdout ($)",
+        "x_key": "week",
+        "series": [
+          {
+            "label": "Control (CA, NY, IL) \u2014 Active",
+            "table": "web_analytics",
+            "filter": {
+              "region_group": "Control (CA, NY, IL)"
+            },
+            "y_key": "rev_per_1k_sessions",
+            "color": "var(--chart-2)"
+          },
+          {
+            "label": "Holdout (TX, OH) \u2014 Paused W47-48",
+            "table": "web_analytics",
+            "filter": {
+              "region_group": "Holdout (TX, OH)"
+            },
+            "y_key": "rev_per_1k_sessions",
+            "color": "var(--chart-1)"
+          }
+        ],
+        "highlight_x": "2026-W47",
+        "highlight_label": "TX & OH Paused"
+      },
+      "columns": [
+        {
+          "key": "week",
+          "label": "Week",
+          "type": "text"
+        },
+        {
+          "key": "region_group",
+          "label": "Region Group",
+          "type": "text"
+        },
+        {
+          "key": "retargeting_status",
+          "label": "Retargeting",
+          "type": "badge"
+        },
+        {
+          "key": "ad_spend",
+          "label": "Ad Spend",
+          "type": "currency"
+        },
+        {
+          "key": "orders",
+          "label": "Orders",
+          "type": "number"
+        },
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "type": "currency"
+        },
+        {
+          "key": "rev_per_1k_sessions",
+          "label": "Rev / 1k Sess",
+          "type": "currency"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c5_geo_w45_ctrl",
+          "week": "2026-W45",
+          "region_group": "Control (CA, NY, IL)",
+          "retargeting_status": "Active",
+          "ad_spend": 3200,
+          "sessions": 48000,
+          "orders": 300,
+          "revenue": 60000,
+          "rev_per_1k_sessions": 1250.0
+        },
+        {
+          "_id": "c5_geo_w45_test",
+          "week": "2026-W45",
+          "region_group": "Holdout (TX, OH)",
+          "retargeting_status": "Active",
+          "ad_spend": 1800,
+          "sessions": 32000,
+          "orders": 200,
+          "revenue": 40000,
+          "rev_per_1k_sessions": 1250.0
+        },
+        {
+          "_id": "c5_geo_w46_ctrl",
+          "week": "2026-W46",
+          "region_group": "Control (CA, NY, IL)",
+          "retargeting_status": "Active",
+          "ad_spend": 3200,
+          "sessions": 48400,
+          "orders": 303,
+          "revenue": 60600,
+          "rev_per_1k_sessions": 1252.07
+        },
+        {
+          "_id": "c5_geo_w46_test",
+          "week": "2026-W46",
+          "region_group": "Holdout (TX, OH)",
+          "retargeting_status": "Active",
+          "ad_spend": 1800,
+          "sessions": 31800,
+          "orders": 199,
+          "revenue": 39800,
+          "rev_per_1k_sessions": 1251.57
+        },
+        {
+          "_id": "c5_geo_w47_ctrl",
+          "week": "2026-W47",
+          "region_group": "Control (CA, NY, IL)",
+          "retargeting_status": "Active",
+          "ad_spend": 3200,
+          "sessions": 49000,
+          "orders": 307,
+          "revenue": 61400,
+          "rev_per_1k_sessions": 1253.06
+        },
+        {
+          "_id": "c5_geo_w47_test",
+          "week": "2026-W47",
+          "region_group": "Holdout (TX, OH)",
+          "retargeting_status": "PAUSED",
+          "ad_spend": 0,
+          "sessions": 32200,
+          "orders": 201,
+          "revenue": 40200,
+          "rev_per_1k_sessions": 1248.45
+        },
+        {
+          "_id": "c5_geo_w48_ctrl",
+          "week": "2026-W48",
+          "region_group": "Control (CA, NY, IL)",
+          "retargeting_status": "Active",
+          "ad_spend": 3200,
+          "sessions": 48600,
+          "orders": 304,
+          "revenue": 60800,
+          "rev_per_1k_sessions": 1251.03
+        },
+        {
+          "_id": "c5_geo_w48_test",
+          "week": "2026-W48",
+          "region_group": "Holdout (TX, OH)",
+          "retargeting_status": "PAUSED",
+          "ad_spend": 0,
+          "sessions": 32400,
+          "orders": 203,
+          "revenue": 40600,
+          "rev_per_1k_sessions": 1253.09
+        }
+      ]
+    },
+    {
+      "id": "backend_orders",
+      "label": "Buyer Journeys",
+      "table_name": "backend_orders",
+      "description": "Monthly order breakdown showing how buyers actually entered the site vs. banners served.",
+      "filter_col": null,
+      "chart": {
+        "type": "bar",
+        "title": "Monthly Revenue by Buyer Cohort ($)",
+        "x_key": "cohort",
+        "y_key": "gross_revenue",
+        "color": "var(--chart-3)"
+      },
+      "columns": [
+        {
+          "key": "cohort",
+          "label": "Buyer Cohort",
+          "type": "text"
+        },
+        {
+          "key": "monthly_orders",
+          "label": "Orders",
+          "type": "number"
+        },
+        {
+          "key": "gross_revenue",
+          "label": "Revenue",
+          "type": "currency"
+        },
+        {
+          "key": "direct_or_email_entry_pct",
+          "label": "Direct/Email Entry",
+          "type": "percent"
+        },
+        {
+          "key": "clicked_display_ad_pct",
+          "label": "Clicked Banner",
+          "type": "percent"
+        },
+        {
+          "key": "avg_banners_served_24h",
+          "label": "Banners/24h",
+          "type": "number"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c5_coh_vta",
+          "cohort": "Display View-Through Claimed",
+          "monthly_orders": 760,
+          "gross_revenue": 152000,
+          "direct_or_email_entry_pct": 94.2,
+          "clicked_display_ad_pct": 0.0,
+          "avg_banners_served_24h": 14.3
+        },
+        {
+          "_id": "c5_coh_cta",
+          "cohort": "Display Click-Through Claimed",
+          "monthly_orders": 40,
+          "gross_revenue": 8000,
+          "direct_or_email_entry_pct": 12.5,
+          "clicked_display_ad_pct": 100.0,
+          "avg_banners_served_24h": 6.1
+        },
+        {
+          "_id": "c5_coh_org",
+          "cohort": "Unclaimed Organic / Direct / Email",
+          "monthly_orders": 720,
+          "gross_revenue": 144000,
+          "direct_or_email_entry_pct": 96.8,
+          "clicked_display_ad_pct": 0.0,
+          "avg_banners_served_24h": 0.4
+        },
+        {
+          "_id": "c5_coh_paid",
+          "cohort": "Paid Search & Paid Social",
+          "monthly_orders": 480,
+          "gross_revenue": 96000,
+          "direct_or_email_entry_pct": 4.1,
+          "clicked_display_ad_pct": 0.0,
+          "avg_banners_served_24h": 1.2
+        }
+      ]
+    },
+    {
+      "id": "release_changelog",
+      "label": "Config & Audit Log",
+      "table_name": "release_changelog",
+      "description": "DSP attribution settings and experiment launch records.",
+      "filter_col": "owner",
+      "chart": null,
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "config_id",
+          "label": "ID",
+          "type": "code"
+        },
+        {
+          "key": "owner",
+          "label": "Owner",
+          "type": "text"
+        },
+        {
+          "key": "platform",
+          "label": "Platform",
+          "type": "text"
+        },
+        {
+          "key": "change_summary",
+          "label": "Change Summary",
+          "type": "text"
+        },
+        {
+          "key": "flag",
+          "label": "Risk",
+          "type": "badge"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c5_cfg_507",
+          "date": "2026-10-18",
+          "config_id": "CFG-507",
+          "owner": "Brand Team",
+          "platform": "Display DSP",
+          "change_summary": "Uploaded Fall Cookware 300x250 banner assets.",
+          "flag": "Low"
+        },
+        {
+          "_id": "c5_cfg_508",
+          "date": "2026-10-25",
+          "config_id": "CFG-508",
+          "owner": "Lifecycle",
+          "platform": "Klaviyo",
+          "change_summary": "Increased cart-abandonment email cadence to 2 reminders (boosted returning email buyers).",
+          "flag": "Low"
+        },
+        {
+          "_id": "c5_cfg_509",
+          "date": "2026-11-01",
+          "config_id": "CFG-509",
+          "owner": "DSP Vendor Rep",
+          "platform": "Display DSP",
+          "change_summary": "Enabled 1-Day View-Through attribution by default and expanded retargeting audience to all recent checkout-page visitors & email clickers.",
+          "flag": "High"
+        },
+        {
+          "_id": "c5_cfg_510",
+          "date": "2026-11-16",
+          "config_id": "CFG-510",
+          "owner": "Analytics",
+          "platform": "Geo-Test",
+          "change_summary": "Launched 2-week Geo-Holdout test (W47\u2013W48): paused 100% of Display Retargeting spend in Texas & Ohio.",
+          "flag": "Medium"
+        }
+      ]
+    }
+  ],
+  "sql_starter_queries": [
+    {
+      "label": "Monthly Revenue by Attribution Type",
+      "sql": "SELECT attribution_type, SUM(clicks) AS total_clicks, SUM(attributed_orders) AS total_orders, SUM(attributed_revenue) AS total_rev\nFROM ad_platform\nGROUP BY attribution_type;"
+    },
+    {
+      "label": "Geo-Holdout Rev/1k Sessions (Active vs. Paused)",
+      "sql": "SELECT region_group, retargeting_status, SUM(ad_spend) AS spend, ROUND(AVG(rev_per_1k_sessions), 2) AS avg_rev_per_1k\nFROM web_analytics\nGROUP BY region_group, retargeting_status\nORDER BY region_group, retargeting_status;"
+    }
+  ],
+  "solution": {
+    "root_cause": "view_through_inflation",
+    "executive_call": "reallocate_retargeting_geo",
+    "evidence_groups": [
+      [
+        "c5_ad_2026-W45_vta",
+        "c5_ad_2026-W46_vta",
+        "c5_ad_2026-W47_vta",
+        "c5_ad_2026-W48_vta",
+        "c5_cfg_509"
+      ],
+      [
+        "c5_geo_w47_test",
+        "c5_geo_w48_test",
+        "c5_coh_vta"
+      ]
+    ],
+    "nudge_hint": "95% of Display's claimed orders had ZERO ad clicks. Check what happened to Revenue per 1k Sessions in TX & OH when retargeting spend dropped to $0 in W47\u2013W48.",
+    "evidence_hint": "Pin 1 row showing 95% View-Through attribution (or CFG-509) AND 1 row proving zero incremental lift (TX & OH Paused holdout in W47\u2013W48 or the 0% clicked Display View-Through cohort).",
+    "post_mortem": {
+      "claimed_metric_label": "DSP Claimed Monthly Revenue",
+      "claimed_value": 160000,
+      "true_metric_label": "Estimated True Incremental Revenue",
+      "true_value": 4800,
+      "misattributed_label": "Misattributed Organic/Email Buyers",
+      "misattributed_value": 155200,
+      "true_roas": "0.24x true incremental ROAS (vs. 8.0x claimed)",
+      "breakdown": [
+        "95% of Display's claimed revenue ($152k/mo) came from 1-day view-through conversions where 0% of buyers ever clicked a banner\u2014the DSP simply flooded high-intent cart & email visitors with 14 cheap impressions/day.",
+        "The 2-week Geo-Holdout test in Texas & Ohio delivered the smoking gun: pausing retargeting completely ($0 spend) produced zero drop in revenue per 1,000 sessions ($1,250.8 vs $1,252.0 in Control).",
+        "View-through retargeting is the classic 'umbrella salesman taking credit for the rain'\u2014always validate retargeting channels with geo-holdout or PSA lift tests before renewing big programmatic budgets."
+      ]
+    }
+  }
+}

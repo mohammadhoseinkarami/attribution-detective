@@ -1,0 +1,645 @@
+{
+  "id": "case_04",
+  "number": 4,
+  "difficulty": "Medium",
+  "title": "Cheap Leads, Empty Pipeline",
+  "company": "Stratos B2B Cloud",
+  "channel_focus": "Display Lead Gen vs. CRM Pipeline",
+  "budget_at_stake": 50000,
+  "target_time_sec": 360,
+  "surface_illusion": "Cost Per Lead dropped 60% after expanding to Display placements.",
+  "conflict_cards": [
+    {
+      "source": "Ad Platform CPL",
+      "metric": "$9.09 CPL \u00b7 440 leads/wk",
+      "tone": "warn",
+      "note": "Blended CPL fell 60% in W47"
+    },
+    {
+      "source": "Landing Page Telemetry",
+      "metric": "2s dwell \u00b7 0.4s form fill",
+      "tone": "danger",
+      "note": "4% scroll depth \u00b7 98.4% bounce"
+    },
+    {
+      "source": "Salesforce CRM",
+      "metric": "0.2% SQL rate \u00b7 $4k/SQL",
+      "tone": "danger",
+      "note": "Only 6.4% valid work emails"
+    }
+  ],
+  "brief": {
+    "channel_name": "#demand-gen",
+    "platform": "Slack",
+    "timestamp": "Nov 30, 2026 \u00b7 11:20 AM",
+    "stakes": "$50,000/mo shift into Display Audience Network",
+    "messages": [
+      {
+        "sender": "Jordan Park",
+        "role": "Demand Gen Manager",
+        "avatar": "JP",
+        "time": "11:20 AM",
+        "text": "Massive breakthrough! Expanding into Display Audience Network in W47 cut our blended Cost Per Lead by 60% ($48 \u2192 $22) and nearly tripled weekly lead volume! LinkedIn CPL looks expensive at $52 \u2014 let's move $50k/mo into Display for Q1."
+      },
+      {
+        "sender": "Sam Morales",
+        "role": "VP of Sales",
+        "avatar": "SM",
+        "time": "11:23 AM",
+        "text": "My SDR team is drowning in garbage. Nobody answers, emails bounce immediately, and qualified pipeline didn't grow a dollar. Are we buying real enterprise buyers or automated spam?"
+      }
+    ]
+  },
+  "tabs": [
+    {
+      "id": "ad_platform",
+      "label": "Ad Platform (CPL)",
+      "table_name": "ad_platform",
+      "description": "Weekly lead generation spend, clicks, form leads, and CPL by placement.",
+      "filter_col": "placement",
+      "chart": {
+        "type": "bar",
+        "title": "W48 Form Leads by Placement",
+        "x_key": "placement",
+        "y_key": "form_leads",
+        "filter": {
+          "week": "2026-W48"
+        },
+        "color": "var(--chart-1)"
+      },
+      "columns": [
+        {
+          "key": "week",
+          "label": "Week",
+          "type": "text"
+        },
+        {
+          "key": "placement",
+          "label": "Placement",
+          "type": "text"
+        },
+        {
+          "key": "spend",
+          "label": "Spend",
+          "type": "currency"
+        },
+        {
+          "key": "clicks",
+          "label": "Clicks",
+          "type": "number"
+        },
+        {
+          "key": "ctr_pct",
+          "label": "CTR",
+          "type": "percent"
+        },
+        {
+          "key": "form_leads",
+          "label": "Form Leads",
+          "type": "number"
+        },
+        {
+          "key": "cpl",
+          "label": "CPL",
+          "type": "currency"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c4_ad_2026-W45_search",
+          "week": "2026-W45",
+          "placement": "Search_Core",
+          "spend": 6000,
+          "clicks": 1500,
+          "ctr_pct": 4.1,
+          "form_leads": 133,
+          "cpl": 45.11
+        },
+        {
+          "_id": "c4_ad_2026-W45_linkedin",
+          "week": "2026-W45",
+          "placement": "LinkedIn_Feed",
+          "spend": 5000,
+          "clicks": 920,
+          "ctr_pct": 0.9,
+          "form_leads": 96,
+          "cpl": 52.08
+        },
+        {
+          "_id": "c4_ad_2026-W46_search",
+          "week": "2026-W46",
+          "placement": "Search_Core",
+          "spend": 6000,
+          "clicks": 1500,
+          "ctr_pct": 4.1,
+          "form_leads": 133,
+          "cpl": 45.11
+        },
+        {
+          "_id": "c4_ad_2026-W46_linkedin",
+          "week": "2026-W46",
+          "placement": "LinkedIn_Feed",
+          "spend": 5000,
+          "clicks": 920,
+          "ctr_pct": 0.9,
+          "form_leads": 96,
+          "cpl": 52.08
+        },
+        {
+          "_id": "c4_ad_2026-W47_search",
+          "week": "2026-W47",
+          "placement": "Search_Core",
+          "spend": 6000,
+          "clicks": 1500,
+          "ctr_pct": 4.1,
+          "form_leads": 133,
+          "cpl": 45.11
+        },
+        {
+          "_id": "c4_ad_2026-W47_linkedin",
+          "week": "2026-W47",
+          "placement": "LinkedIn_Feed",
+          "spend": 5000,
+          "clicks": 920,
+          "ctr_pct": 0.9,
+          "form_leads": 96,
+          "cpl": 52.08
+        },
+        {
+          "_id": "c4_ad_2026-W47_audience_net",
+          "week": "2026-W47",
+          "placement": "Display_Audience_Net",
+          "spend": 4000,
+          "clicks": 6200,
+          "ctr_pct": 6.8,
+          "form_leads": 440,
+          "cpl": 9.09
+        },
+        {
+          "_id": "c4_ad_2026-W48_search",
+          "week": "2026-W48",
+          "placement": "Search_Core",
+          "spend": 6000,
+          "clicks": 1500,
+          "ctr_pct": 4.1,
+          "form_leads": 133,
+          "cpl": 45.11
+        },
+        {
+          "_id": "c4_ad_2026-W48_linkedin",
+          "week": "2026-W48",
+          "placement": "LinkedIn_Feed",
+          "spend": 5000,
+          "clicks": 920,
+          "ctr_pct": 0.9,
+          "form_leads": 96,
+          "cpl": 52.08
+        },
+        {
+          "_id": "c4_ad_2026-W48_audience_net",
+          "week": "2026-W48",
+          "placement": "Display_Audience_Net",
+          "spend": 4000,
+          "clicks": 6200,
+          "ctr_pct": 6.8,
+          "form_leads": 440,
+          "cpl": 9.09
+        }
+      ]
+    },
+    {
+      "id": "web_analytics",
+      "label": "Landing Page Quality",
+      "table_name": "web_analytics",
+      "description": "Session engagement metrics (dwell time, median form fill speed, bounce, scroll) by placement.",
+      "filter_col": "placement",
+      "chart": {
+        "type": "bar",
+        "title": "W48 Avg Time on Page (Seconds) by Placement",
+        "x_key": "placement",
+        "y_key": "avg_time_sec",
+        "filter": {
+          "week": "2026-W48"
+        },
+        "color": "var(--chart-4)"
+      },
+      "columns": [
+        {
+          "key": "week",
+          "label": "Week",
+          "type": "text"
+        },
+        {
+          "key": "placement",
+          "label": "Placement",
+          "type": "text"
+        },
+        {
+          "key": "sessions",
+          "label": "Sessions",
+          "type": "number"
+        },
+        {
+          "key": "avg_time_sec",
+          "label": "Avg Time (s)",
+          "type": "number"
+        },
+        {
+          "key": "form_fill_sec",
+          "label": "Form Fill (s)",
+          "type": "number"
+        },
+        {
+          "key": "bounce_rate_pct",
+          "label": "Bounce Rate",
+          "type": "percent"
+        },
+        {
+          "key": "scroll_depth_pct",
+          "label": "Scroll Depth",
+          "type": "percent"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c4_web_2026-W45_search",
+          "week": "2026-W45",
+          "placement": "Search_Core",
+          "sessions": 1380,
+          "avg_time_sec": 142,
+          "form_fill_sec": 48.0,
+          "bounce_rate_pct": 32.0,
+          "scroll_depth_pct": 68.0
+        },
+        {
+          "_id": "c4_web_2026-W45_linkedin",
+          "week": "2026-W45",
+          "placement": "LinkedIn_Feed",
+          "sessions": 846,
+          "avg_time_sec": 118,
+          "form_fill_sec": 54.0,
+          "bounce_rate_pct": 38.0,
+          "scroll_depth_pct": 61.0
+        },
+        {
+          "_id": "c4_web_2026-W46_search",
+          "week": "2026-W46",
+          "placement": "Search_Core",
+          "sessions": 1380,
+          "avg_time_sec": 142,
+          "form_fill_sec": 48.0,
+          "bounce_rate_pct": 32.0,
+          "scroll_depth_pct": 68.0
+        },
+        {
+          "_id": "c4_web_2026-W46_linkedin",
+          "week": "2026-W46",
+          "placement": "LinkedIn_Feed",
+          "sessions": 846,
+          "avg_time_sec": 118,
+          "form_fill_sec": 54.0,
+          "bounce_rate_pct": 38.0,
+          "scroll_depth_pct": 61.0
+        },
+        {
+          "_id": "c4_web_2026-W47_search",
+          "week": "2026-W47",
+          "placement": "Search_Core",
+          "sessions": 1380,
+          "avg_time_sec": 142,
+          "form_fill_sec": 48.0,
+          "bounce_rate_pct": 32.0,
+          "scroll_depth_pct": 68.0
+        },
+        {
+          "_id": "c4_web_2026-W47_linkedin",
+          "week": "2026-W47",
+          "placement": "LinkedIn_Feed",
+          "sessions": 846,
+          "avg_time_sec": 118,
+          "form_fill_sec": 54.0,
+          "bounce_rate_pct": 38.0,
+          "scroll_depth_pct": 61.0
+        },
+        {
+          "_id": "c4_web_2026-W47_audience_net",
+          "week": "2026-W47",
+          "placement": "Display_Audience_Net",
+          "sessions": 5704,
+          "avg_time_sec": 2,
+          "form_fill_sec": 0.4,
+          "bounce_rate_pct": 98.4,
+          "scroll_depth_pct": 4.0
+        },
+        {
+          "_id": "c4_web_2026-W48_search",
+          "week": "2026-W48",
+          "placement": "Search_Core",
+          "sessions": 1380,
+          "avg_time_sec": 142,
+          "form_fill_sec": 48.0,
+          "bounce_rate_pct": 32.0,
+          "scroll_depth_pct": 68.0
+        },
+        {
+          "_id": "c4_web_2026-W48_linkedin",
+          "week": "2026-W48",
+          "placement": "LinkedIn_Feed",
+          "sessions": 846,
+          "avg_time_sec": 118,
+          "form_fill_sec": 54.0,
+          "bounce_rate_pct": 38.0,
+          "scroll_depth_pct": 61.0
+        },
+        {
+          "_id": "c4_web_2026-W48_audience_net",
+          "week": "2026-W48",
+          "placement": "Display_Audience_Net",
+          "sessions": 5704,
+          "avg_time_sec": 2,
+          "form_fill_sec": 0.4,
+          "bounce_rate_pct": 98.4,
+          "scroll_depth_pct": 4.0
+        }
+      ]
+    },
+    {
+      "id": "backend_orders",
+      "label": "CRM Pipeline (SQLs)",
+      "table_name": "backend_orders",
+      "description": "Salesforce lead verification, Sales Qualified Leads (SQLs), and pipeline dollars.",
+      "filter_col": "placement",
+      "chart": {
+        "type": "bar",
+        "title": "W48 SQL Conversion Rate (%) by Placement",
+        "x_key": "placement",
+        "y_key": "sql_rate_pct",
+        "filter": {
+          "week": "2026-W48"
+        },
+        "color": "var(--chart-2)"
+      },
+      "columns": [
+        {
+          "key": "week",
+          "label": "Week",
+          "type": "text"
+        },
+        {
+          "key": "placement",
+          "label": "Placement",
+          "type": "text"
+        },
+        {
+          "key": "raw_leads",
+          "label": "Raw Leads",
+          "type": "number"
+        },
+        {
+          "key": "valid_email_pct",
+          "label": "Valid Work Email",
+          "type": "percent"
+        },
+        {
+          "key": "sql_count",
+          "label": "SQLs",
+          "type": "number"
+        },
+        {
+          "key": "sql_rate_pct",
+          "label": "SQL Rate",
+          "type": "percent"
+        },
+        {
+          "key": "pipeline_value",
+          "label": "Pipeline $",
+          "type": "currency"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c4_crm_2026-W45_search",
+          "week": "2026-W45",
+          "placement": "Search_Core",
+          "raw_leads": 133,
+          "valid_email_pct": 86.5,
+          "sql_count": 24,
+          "sql_rate_pct": 18.05,
+          "pipeline_value": 192000
+        },
+        {
+          "_id": "c4_crm_2026-W45_linkedin",
+          "week": "2026-W45",
+          "placement": "LinkedIn_Feed",
+          "raw_leads": 96,
+          "valid_email_pct": 91.7,
+          "sql_count": 21,
+          "sql_rate_pct": 21.88,
+          "pipeline_value": 168000
+        },
+        {
+          "_id": "c4_crm_2026-W46_search",
+          "week": "2026-W46",
+          "placement": "Search_Core",
+          "raw_leads": 133,
+          "valid_email_pct": 86.5,
+          "sql_count": 24,
+          "sql_rate_pct": 18.05,
+          "pipeline_value": 192000
+        },
+        {
+          "_id": "c4_crm_2026-W46_linkedin",
+          "week": "2026-W46",
+          "placement": "LinkedIn_Feed",
+          "raw_leads": 96,
+          "valid_email_pct": 91.7,
+          "sql_count": 21,
+          "sql_rate_pct": 21.88,
+          "pipeline_value": 168000
+        },
+        {
+          "_id": "c4_crm_2026-W47_search",
+          "week": "2026-W47",
+          "placement": "Search_Core",
+          "raw_leads": 133,
+          "valid_email_pct": 86.5,
+          "sql_count": 24,
+          "sql_rate_pct": 18.05,
+          "pipeline_value": 192000
+        },
+        {
+          "_id": "c4_crm_2026-W47_linkedin",
+          "week": "2026-W47",
+          "placement": "LinkedIn_Feed",
+          "raw_leads": 96,
+          "valid_email_pct": 91.7,
+          "sql_count": 21,
+          "sql_rate_pct": 21.88,
+          "pipeline_value": 168000
+        },
+        {
+          "_id": "c4_crm_2026-W47_audience_net",
+          "week": "2026-W47",
+          "placement": "Display_Audience_Net",
+          "raw_leads": 440,
+          "valid_email_pct": 6.4,
+          "sql_count": 1,
+          "sql_rate_pct": 0.23,
+          "pipeline_value": 8000
+        },
+        {
+          "_id": "c4_crm_2026-W48_search",
+          "week": "2026-W48",
+          "placement": "Search_Core",
+          "raw_leads": 133,
+          "valid_email_pct": 86.5,
+          "sql_count": 24,
+          "sql_rate_pct": 18.05,
+          "pipeline_value": 192000
+        },
+        {
+          "_id": "c4_crm_2026-W48_linkedin",
+          "week": "2026-W48",
+          "placement": "LinkedIn_Feed",
+          "raw_leads": 96,
+          "valid_email_pct": 91.7,
+          "sql_count": 21,
+          "sql_rate_pct": 21.88,
+          "pipeline_value": 168000
+        },
+        {
+          "_id": "c4_crm_2026-W48_audience_net",
+          "week": "2026-W48",
+          "placement": "Display_Audience_Net",
+          "raw_leads": 440,
+          "valid_email_pct": 6.4,
+          "sql_count": 1,
+          "sql_rate_pct": 0.23,
+          "pipeline_value": 8000
+        }
+      ]
+    },
+    {
+      "id": "release_changelog",
+      "label": "Ad Ops Log",
+      "table_name": "release_changelog",
+      "description": "Campaign targeting, form protection, and RevOps system alerts.",
+      "filter_col": "team",
+      "chart": null,
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "event_id",
+          "label": "Event ID",
+          "type": "code"
+        },
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "system",
+          "label": "System",
+          "type": "text"
+        },
+        {
+          "key": "change_summary",
+          "label": "Change Summary",
+          "type": "text"
+        },
+        {
+          "key": "severity",
+          "label": "Severity",
+          "type": "badge"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c4_ops_308",
+          "date": "2026-11-04",
+          "event_id": "OPS-308",
+          "team": "RevOps",
+          "system": "Salesforce",
+          "change_summary": "Added industry enrichment field to MQL routing queue.",
+          "severity": "Low"
+        },
+        {
+          "_id": "c4_ops_309",
+          "date": "2026-11-10",
+          "event_id": "OPS-309",
+          "team": "Demand Gen",
+          "system": "LinkedIn Ads",
+          "change_summary": "Refreshed whitepaper cover image on Enterprise Security campaign (CPL stable at $52).",
+          "severity": "Low"
+        },
+        {
+          "_id": "c4_ops_311",
+          "date": "2026-11-16",
+          "event_id": "OPS-311",
+          "team": "Demand Gen",
+          "system": "Ad Ops / LP-04",
+          "change_summary": "W47 Expansion: Opted into third-party Mobile App & Display Audience Network; disabled reCAPTCHA on LP-04 to reduce form friction.",
+          "severity": "High"
+        },
+        {
+          "_id": "c4_ops_312",
+          "date": "2026-11-22",
+          "event_id": "OPS-312",
+          "team": "Sales Ops",
+          "system": "Outreach",
+          "change_summary": "Flagged 412 hard-bounced disposable email domains in W47 dialer queue.",
+          "severity": "Medium"
+        }
+      ]
+    }
+  ],
+  "sql_starter_queries": [
+    {
+      "label": "True Cost per SQL by Placement",
+      "sql": "SELECT a.placement, SUM(a.spend) AS total_spend, SUM(a.form_leads) AS leads, SUM(c.sql_count) AS sqls, ROUND(SUM(a.spend) / SUM(c.sql_count), 2) AS cost_per_sql\nFROM ad_platform a\nJOIN backend_orders c ON a.week = c.week AND a.placement = c.placement\nGROUP BY a.placement\nORDER BY cost_per_sql DESC;"
+    },
+    {
+      "label": "Compare Form Fill Speed vs. Valid Emails",
+      "sql": "SELECT w.week, w.placement, w.avg_time_sec, w.form_fill_sec, c.valid_email_pct, c.sql_rate_pct\nFROM web_analytics w\nJOIN backend_orders c ON w.week = c.week AND w.placement = c.placement\nWHERE w.week >= '2026-W47';"
+    }
+  ],
+  "solution": {
+    "root_cause": "bot_click_fraud",
+    "executive_call": "block_audience_placements",
+    "evidence_groups": [
+      [
+        "c4_web_2026-W47_audience_net",
+        "c4_web_2026-W48_audience_net",
+        "c4_ad_2026-W47_audience_net",
+        "c4_ad_2026-W48_audience_net"
+      ],
+      [
+        "c4_crm_2026-W47_audience_net",
+        "c4_crm_2026-W48_audience_net",
+        "c4_ops_311",
+        "c4_ops_312"
+      ]
+    ],
+    "nudge_hint": "Check how fast Display_Audience_Net visitors fill out a 6-field B2B form (0.4 seconds!) and how many turn into qualified SQLs vs. LinkedIn.",
+    "evidence_hint": "Pin 1 row showing Display_Audience_Net's inhuman engagement (2s dwell / 0.4s form fill) or cheap CPL AND 1 row showing CRM collapse (0.2% SQL rate / 6.4% valid emails) or OPS-311.",
+    "post_mortem": {
+      "claimed_metric_label": "Display Cost Per Raw Lead",
+      "claimed_value": 9,
+      "true_metric_label": "Display Cost Per Qualified SQL",
+      "true_value": 4000,
+      "misattributed_label": "Junk Bot Leads Generated (2 wks)",
+      "misattributed_value": 878,
+      "true_roas": "$4,000/SQL vs. $238/SQL on LinkedIn & $250/SQL on Search (16x worse)",
+      "breakdown": [
+        "In W47, Demand Gen turned on third-party Display Audience Network inventory while removing reCAPTCHA on LP-04, opening the floodgates to headless click-farm bots.",
+        "Display generated 880 form fills in two weeks at $9 CPL, yet visitors averaged 2 seconds on page, 0.4-second form submissions, 6.4% valid work emails, and just 2 SQLs ($4,000/SQL vs. $238/SQL on LinkedIn).",
+        "Ad algorithms optimize ruthlessly for the cheapest conversion event you feed them\u2014if you optimize for unverified form fills without offline CRM conversion feedback, algorithms actively hunt for bot farms."
+      ]
+    }
+  }
+}

@@ -1,0 +1,694 @@
+{
+  "id": "case_02",
+  "number": 2,
+  "difficulty": "Easy",
+  "title": "The Google Ads Miracle",
+  "company": "Kova Ergonomics",
+  "channel_focus": "Paid vs. Organic Search",
+  "budget_at_stake": 32000,
+  "target_time_sec": 300,
+  "surface_illusion": "Search ROAS jumped from 2.5x to 9.0x with almost zero extra spend.",
+  "conflict_cards": [
+    {
+      "source": "Google Ads (Agency)",
+      "metric": "9.01x ROAS \u00b7 +$18k/wk",
+      "tone": "warn",
+      "note": "Brand Exact [Kova] added W42"
+    },
+    {
+      "source": "GA4 Organic Search",
+      "metric": "-$17,500/wk drop in W42",
+      "tone": "danger",
+      "note": "Exact mirror image while rank #1"
+    },
+    {
+      "source": "Shopify Store Total",
+      "metric": "+$500/wk net total lift",
+      "tone": "ok",
+      "note": "Paid+Organic sum barely moved"
+    }
+  ],
+  "brief": {
+    "channel_name": "Inbox \u00b7 Q4 Search Review",
+    "platform": "Email",
+    "timestamp": "Nov 02, 2026 \u00b7 10:04 AM",
+    "stakes": "$32,000/mo Paid Search expansion + agency bonus",
+    "messages": [
+      {
+        "sender": "Blake Vance",
+        "role": "Apex Performance Agency",
+        "avatar": "BV",
+        "time": "10:04 AM",
+        "text": "Thrilled to share our W42\u2013W44 results! After restructuring Google Ads, Paid Search ROAS exploded from 2.5x to 9.0x on basically flat spend (+$18,000/wk in attributed revenue). We recommend unlocking $32,000/mo in additional Search budget immediately."
+      },
+      {
+        "sender": "Elena Rostova",
+        "role": "VP of Marketing",
+        "avatar": "ER",
+        "time": "10:19 AM",
+        "text": "Before I approve a $32k/mo budget bump, something feels off. Total company revenue barely budged (+$500/wk). Blake suggested SEO broke Organic traffic \u2014 can you check if Organic really broke or if Google Ads is stealing our own traffic?"
+      }
+    ]
+  },
+  "tabs": [
+    {
+      "id": "ad_platform",
+      "label": "Google Ads",
+      "table_name": "ad_platform",
+      "description": "Weekly Paid Search campaign spend, clicks, CPC, revenue, and ROAS (filter by campaign!).",
+      "filter_col": "campaign_type",
+      "chart": {
+        "type": "dual_line",
+        "title": "Weekly Revenue: Paid Search vs. Organic Search ($)",
+        "x_key": "week",
+        "series": [
+          {
+            "label": "Paid Search Revenue",
+            "table": "web_analytics",
+            "filter": {
+              "channel": "Paid Search"
+            },
+            "y_key": "revenue",
+            "color": "var(--chart-1)"
+          },
+          {
+            "label": "Organic Search Revenue",
+            "table": "web_analytics",
+            "filter": {
+              "channel": "Organic Search"
+            },
+            "y_key": "revenue",
+            "color": "var(--chart-2)"
+          }
+        ],
+        "highlight_x": "2026-W42",
+        "highlight_label": "W42 Agency Change"
+      },
+      "columns": [
+        {
+          "key": "week",
+          "label": "Week",
+          "type": "text"
+        },
+        {
+          "key": "campaign_type",
+          "label": "Campaign",
+          "type": "text"
+        },
+        {
+          "key": "spend",
+          "label": "Spend",
+          "type": "currency"
+        },
+        {
+          "key": "clicks",
+          "label": "Clicks",
+          "type": "number"
+        },
+        {
+          "key": "cpc",
+          "label": "CPC",
+          "type": "currency"
+        },
+        {
+          "key": "ad_revenue",
+          "label": "Ad Revenue",
+          "type": "currency"
+        },
+        {
+          "key": "roas",
+          "label": "ROAS",
+          "type": "roas"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c2_ad_2026-W40_nonbrand",
+          "week": "2026-W40",
+          "campaign_type": "Non-Brand Search",
+          "spend": 1800,
+          "clicks": 900,
+          "cpc": 2.0,
+          "ad_revenue": 4500,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W40_shopping",
+          "week": "2026-W40",
+          "campaign_type": "Google Shopping (PLA)",
+          "spend": 800,
+          "clicks": 400,
+          "cpc": 2.0,
+          "ad_revenue": 2000,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W41_nonbrand",
+          "week": "2026-W41",
+          "campaign_type": "Non-Brand Search",
+          "spend": 1800,
+          "clicks": 900,
+          "cpc": 2.0,
+          "ad_revenue": 4500,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W41_shopping",
+          "week": "2026-W41",
+          "campaign_type": "Google Shopping (PLA)",
+          "spend": 800,
+          "clicks": 400,
+          "cpc": 2.0,
+          "ad_revenue": 2000,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W42_nonbrand",
+          "week": "2026-W42",
+          "campaign_type": "Non-Brand Search",
+          "spend": 1200,
+          "clicks": 600,
+          "cpc": 2.0,
+          "ad_revenue": 3000,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W42_shopping",
+          "week": "2026-W42",
+          "campaign_type": "Google Shopping (PLA)",
+          "spend": 800,
+          "clicks": 400,
+          "cpc": 2.0,
+          "ad_revenue": 2000,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W42_brand",
+          "week": "2026-W42",
+          "campaign_type": "Brand Exact [Kova]",
+          "spend": 720,
+          "clicks": 2400,
+          "cpc": 0.3,
+          "ad_revenue": 19500,
+          "roas": 27.08
+        },
+        {
+          "_id": "c2_ad_2026-W43_nonbrand",
+          "week": "2026-W43",
+          "campaign_type": "Non-Brand Search",
+          "spend": 1200,
+          "clicks": 600,
+          "cpc": 2.0,
+          "ad_revenue": 3000,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W43_shopping",
+          "week": "2026-W43",
+          "campaign_type": "Google Shopping (PLA)",
+          "spend": 800,
+          "clicks": 400,
+          "cpc": 2.0,
+          "ad_revenue": 2000,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W43_brand",
+          "week": "2026-W43",
+          "campaign_type": "Brand Exact [Kova]",
+          "spend": 720,
+          "clicks": 2400,
+          "cpc": 0.3,
+          "ad_revenue": 19500,
+          "roas": 27.08
+        },
+        {
+          "_id": "c2_ad_2026-W44_nonbrand",
+          "week": "2026-W44",
+          "campaign_type": "Non-Brand Search",
+          "spend": 1200,
+          "clicks": 600,
+          "cpc": 2.0,
+          "ad_revenue": 3000,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W44_shopping",
+          "week": "2026-W44",
+          "campaign_type": "Google Shopping (PLA)",
+          "spend": 800,
+          "clicks": 400,
+          "cpc": 2.0,
+          "ad_revenue": 2000,
+          "roas": 2.5
+        },
+        {
+          "_id": "c2_ad_2026-W44_brand",
+          "week": "2026-W44",
+          "campaign_type": "Brand Exact [Kova]",
+          "spend": 720,
+          "clicks": 2400,
+          "cpc": 0.3,
+          "ad_revenue": 19500,
+          "roas": 27.08
+        }
+      ]
+    },
+    {
+      "id": "web_analytics",
+      "label": "Channel Breakdown",
+      "table_name": "web_analytics",
+      "description": "GA4 revenue and session share across Paid Search, Organic Search, and Direct/Email.",
+      "filter_col": "channel",
+      "chart": {
+        "type": "dual_line",
+        "title": "Channel Share of Total Revenue (%)",
+        "x_key": "week",
+        "series": [
+          {
+            "label": "Paid Search %",
+            "table": "web_analytics",
+            "filter": {
+              "channel": "Paid Search"
+            },
+            "y_key": "share_of_total_pct",
+            "color": "var(--chart-1)"
+          },
+          {
+            "label": "Organic Search %",
+            "table": "web_analytics",
+            "filter": {
+              "channel": "Organic Search"
+            },
+            "y_key": "share_of_total_pct",
+            "color": "var(--chart-2)"
+          }
+        ],
+        "highlight_x": "2026-W42",
+        "highlight_label": "Mirror-Image Shift"
+      },
+      "columns": [
+        {
+          "key": "week",
+          "label": "Week",
+          "type": "text"
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "type": "text"
+        },
+        {
+          "key": "sessions",
+          "label": "Sessions",
+          "type": "number"
+        },
+        {
+          "key": "conv_rate_pct",
+          "label": "Conv Rate",
+          "type": "percent"
+        },
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "type": "currency"
+        },
+        {
+          "key": "share_of_total_pct",
+          "label": "Rev Share",
+          "type": "percent"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c2_web_2026-W40_paid",
+          "week": "2026-W40",
+          "channel": "Paid Search",
+          "sessions": 1300,
+          "conv_rate_pct": 3.31,
+          "revenue": 6500,
+          "share_of_total_pct": 13.13
+        },
+        {
+          "_id": "c2_web_2026-W40_organic",
+          "week": "2026-W40",
+          "channel": "Organic Search",
+          "sessions": 7381,
+          "conv_rate_pct": 2.8,
+          "revenue": 31000,
+          "share_of_total_pct": 62.63
+        },
+        {
+          "_id": "c2_web_2026-W40_direct",
+          "week": "2026-W40",
+          "channel": "Direct & Email",
+          "sessions": 2850,
+          "conv_rate_pct": 2.81,
+          "revenue": 12000,
+          "share_of_total_pct": 24.24
+        },
+        {
+          "_id": "c2_web_2026-W41_paid",
+          "week": "2026-W41",
+          "channel": "Paid Search",
+          "sessions": 1300,
+          "conv_rate_pct": 3.31,
+          "revenue": 6500,
+          "share_of_total_pct": 13.13
+        },
+        {
+          "_id": "c2_web_2026-W41_organic",
+          "week": "2026-W41",
+          "channel": "Organic Search",
+          "sessions": 7381,
+          "conv_rate_pct": 2.8,
+          "revenue": 31000,
+          "share_of_total_pct": 62.63
+        },
+        {
+          "_id": "c2_web_2026-W41_direct",
+          "week": "2026-W41",
+          "channel": "Direct & Email",
+          "sessions": 2850,
+          "conv_rate_pct": 2.81,
+          "revenue": 12000,
+          "share_of_total_pct": 24.24
+        },
+        {
+          "_id": "c2_web_2026-W42_paid",
+          "week": "2026-W42",
+          "channel": "Paid Search",
+          "sessions": 3400,
+          "conv_rate_pct": 4.79,
+          "revenue": 24500,
+          "share_of_total_pct": 49.0
+        },
+        {
+          "_id": "c2_web_2026-W42_organic",
+          "week": "2026-W42",
+          "channel": "Organic Search",
+          "sessions": 3214,
+          "conv_rate_pct": 2.8,
+          "revenue": 13500,
+          "share_of_total_pct": 27.0
+        },
+        {
+          "_id": "c2_web_2026-W42_direct",
+          "week": "2026-W42",
+          "channel": "Direct & Email",
+          "sessions": 2850,
+          "conv_rate_pct": 2.81,
+          "revenue": 12000,
+          "share_of_total_pct": 24.0
+        },
+        {
+          "_id": "c2_web_2026-W43_paid",
+          "week": "2026-W43",
+          "channel": "Paid Search",
+          "sessions": 3400,
+          "conv_rate_pct": 4.79,
+          "revenue": 24500,
+          "share_of_total_pct": 49.0
+        },
+        {
+          "_id": "c2_web_2026-W43_organic",
+          "week": "2026-W43",
+          "channel": "Organic Search",
+          "sessions": 3214,
+          "conv_rate_pct": 2.8,
+          "revenue": 13500,
+          "share_of_total_pct": 27.0
+        },
+        {
+          "_id": "c2_web_2026-W43_direct",
+          "week": "2026-W43",
+          "channel": "Direct & Email",
+          "sessions": 2850,
+          "conv_rate_pct": 2.81,
+          "revenue": 12000,
+          "share_of_total_pct": 24.0
+        },
+        {
+          "_id": "c2_web_2026-W44_paid",
+          "week": "2026-W44",
+          "channel": "Paid Search",
+          "sessions": 3400,
+          "conv_rate_pct": 4.79,
+          "revenue": 24500,
+          "share_of_total_pct": 49.0
+        },
+        {
+          "_id": "c2_web_2026-W44_organic",
+          "week": "2026-W44",
+          "channel": "Organic Search",
+          "sessions": 3214,
+          "conv_rate_pct": 2.8,
+          "revenue": 13500,
+          "share_of_total_pct": 27.0
+        },
+        {
+          "_id": "c2_web_2026-W44_direct",
+          "week": "2026-W44",
+          "channel": "Direct & Email",
+          "sessions": 2850,
+          "conv_rate_pct": 2.81,
+          "revenue": 12000,
+          "share_of_total_pct": 24.0
+        }
+      ]
+    },
+    {
+      "id": "backend_orders",
+      "label": "Total Store Orders",
+      "table_name": "backend_orders",
+      "description": "Company-wide Shopify order totals, combined Search revenue, and Organic brand rank.",
+      "filter_col": null,
+      "chart": {
+        "type": "bar",
+        "title": "Total Weekly Store Revenue ($)",
+        "x_key": "week",
+        "y_key": "total_revenue",
+        "color": "var(--chart-3)"
+      },
+      "columns": [
+        {
+          "key": "week",
+          "label": "Week",
+          "type": "text"
+        },
+        {
+          "key": "total_orders",
+          "label": "Total Orders",
+          "type": "number"
+        },
+        {
+          "key": "total_revenue",
+          "label": "Total Revenue",
+          "type": "currency"
+        },
+        {
+          "key": "paid_plus_organic_rev",
+          "label": "Paid+Organic Sum",
+          "type": "currency"
+        },
+        {
+          "key": "brand_query_orders",
+          "label": "Brand Query Orders",
+          "type": "number"
+        },
+        {
+          "key": "seo_brand_rank",
+          "label": "SEO Rank",
+          "type": "badge"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c2_ord_2026-W40",
+          "week": "2026-W40",
+          "total_orders": 330,
+          "total_revenue": 49500,
+          "paid_plus_organic_rev": 37500,
+          "brand_query_orders": 207,
+          "seo_brand_rank": "#1"
+        },
+        {
+          "_id": "c2_ord_2026-W41",
+          "week": "2026-W41",
+          "total_orders": 330,
+          "total_revenue": 49500,
+          "paid_plus_organic_rev": 37500,
+          "brand_query_orders": 207,
+          "seo_brand_rank": "#1"
+        },
+        {
+          "_id": "c2_ord_2026-W42",
+          "week": "2026-W42",
+          "total_orders": 333,
+          "total_revenue": 50000,
+          "paid_plus_organic_rev": 38000,
+          "brand_query_orders": 210,
+          "seo_brand_rank": "#1"
+        },
+        {
+          "_id": "c2_ord_2026-W43",
+          "week": "2026-W43",
+          "total_orders": 333,
+          "total_revenue": 50000,
+          "paid_plus_organic_rev": 38000,
+          "brand_query_orders": 210,
+          "seo_brand_rank": "#1"
+        },
+        {
+          "_id": "c2_ord_2026-W44",
+          "week": "2026-W44",
+          "total_orders": 333,
+          "total_revenue": 50000,
+          "paid_plus_organic_rev": 38000,
+          "brand_query_orders": 210,
+          "seo_brand_rank": "#1"
+        }
+      ]
+    },
+    {
+      "id": "release_changelog",
+      "label": "Agency Change Log",
+      "table_name": "release_changelog",
+      "description": "Account edits across Google Ads, CMS, and Storefront.",
+      "filter_col": "actor",
+      "chart": null,
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "change_id",
+          "label": "ID",
+          "type": "code"
+        },
+        {
+          "key": "actor",
+          "label": "Actor",
+          "type": "text"
+        },
+        {
+          "key": "platform",
+          "label": "Platform",
+          "type": "text"
+        },
+        {
+          "key": "change_summary",
+          "label": "Change Summary",
+          "type": "text"
+        },
+        {
+          "key": "impact_scope",
+          "label": "Scope",
+          "type": "badge"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c2_chg_201",
+          "date": "2026-09-21",
+          "change_id": "CHG-201",
+          "actor": "Kova Merch",
+          "platform": "Storefront",
+          "change_summary": "Added Walnut finish photos to standing desk PDP.",
+          "impact_scope": "Sitewide"
+        },
+        {
+          "_id": "c2_chg_202",
+          "date": "2026-10-02",
+          "change_id": "CHG-202",
+          "actor": "Apex Agency",
+          "platform": "Google Ads",
+          "change_summary": "Paused 4 low-CTR generic desk ad groups; Google Shopping untouched.",
+          "impact_scope": "Non-Brand"
+        },
+        {
+          "_id": "c2_chg_203",
+          "date": "2026-10-08",
+          "change_id": "CHG-203",
+          "actor": "SEO Team",
+          "platform": "CMS",
+          "change_summary": "Refreshed blog meta descriptions; Search Console confirms brand rank held #1 with zero indexing errors.",
+          "impact_scope": "Organic"
+        },
+        {
+          "_id": "c2_chg_204",
+          "date": "2026-10-12",
+          "change_id": "CHG-204",
+          "actor": "Apex Agency",
+          "platform": "Google Ads",
+          "change_summary": "W42 Restructure: Added exact-match keywords [kova], [kova desk], [kova ergonomics] under new Brand Exact campaign.",
+          "impact_scope": "Paid Search"
+        },
+        {
+          "_id": "c2_chg_205",
+          "date": "2026-10-20",
+          "change_id": "CHG-205",
+          "actor": "Lifecycle",
+          "platform": "Klaviyo",
+          "change_summary": "Routine monthly ergonomic newsletter sent to existing list.",
+          "impact_scope": "Email"
+        }
+      ]
+    }
+  ],
+  "sql_starter_queries": [
+    {
+      "label": "Paid vs. Organic Revenue Side-by-Side",
+      "sql": "SELECT p.week, p.revenue AS paid_rev, o.revenue AS organic_rev, (p.revenue + o.revenue) AS combined_search\nFROM web_analytics p\nJOIN web_analytics o ON p.week = o.week\nWHERE p.channel = 'Paid Search' AND o.channel = 'Organic Search'\nORDER BY p.week;"
+    },
+    {
+      "label": "Compare Campaign ROAS & CPC in W42+",
+      "sql": "SELECT week, campaign_type, spend, cpc, ad_revenue, roas\nFROM ad_platform\nWHERE week >= '2026-W41'\nORDER BY week, roas DESC;"
+    },
+    {
+      "label": "Check Agency & SEO Changes",
+      "sql": "SELECT date, change_id, actor, platform, change_summary\nFROM release_changelog\nORDER BY date;"
+    }
+  ],
+  "solution": {
+    "root_cause": "brand_cannibalization",
+    "executive_call": "exclude_brand_negatives",
+    "evidence_groups": [
+      [
+        "c2_ad_2026-W44_brand",
+        "c2_ad_2026-W43_brand",
+        "c2_ad_2026-W42_brand",
+        "c2_web_2026-W44_paid",
+        "c2_web_2026-W43_paid",
+        "c2_web_2026-W42_paid"
+      ],
+      [
+        "c2_web_2026-W44_organic",
+        "c2_web_2026-W43_organic",
+        "c2_web_2026-W42_organic",
+        "c2_chg_204",
+        "c2_ord_2026-W44",
+        "c2_ord_2026-W43",
+        "c2_ord_2026-W42"
+      ]
+    ],
+    "nudge_hint": "Look at W42: a brand-new $0.30 CPC campaign appeared in Google Ads on the exact week Organic Search fell by $17,500\u2014while SEO rank stayed #1.",
+    "evidence_hint": "Pin 1 row showing the W42+ Brand Exact Paid Search surge AND 1 row proving Organic cannibalization (Organic Search drop in W42+, flat Total Store Revenue, or CHG-204).",
+    "post_mortem": {
+      "claimed_metric_label": "Agency Claimed Weekly Lift",
+      "claimed_value": 18000,
+      "true_metric_label": "True Net Incremental Weekly Lift",
+      "true_value": 500,
+      "misattributed_label": "Cannibalized Organic Revenue / Wk",
+      "misattributed_value": 17500,
+      "true_roas": "0.69x incremental ROAS on Brand spend (Non-Brand stayed flat at 2.50x)",
+      "breakdown": [
+        "In W42, Apex Agency quietly added exact-match brand keywords ([kova], [kova desk]) at $0.30 CPC where Kova already ranked #1 organically\u2014while Non-Brand Search and Shopping stayed flat at 2.50x ROAS.",
+        "Paid Search revenue surged +$18,000/wk while Organic Search fell -$17,500/wk on the exact same week\u2014yielding just $500/wk in real net lift while paying $720/wk for clicks Kova used to get free.",
+        "Agencies love blending Brand and Non-Brand Search because cheap branded clicks mask flat prospecting performance; always isolate Brand keywords and track combined Paid + Organic revenue."
+      ]
+    }
+  }
+}

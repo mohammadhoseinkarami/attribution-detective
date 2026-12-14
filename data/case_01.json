@@ -1,0 +1,705 @@
+{
+  "id": "case_01",
+  "number": 1,
+  "difficulty": "Intro",
+  "title": "The Phantom Boom",
+  "company": "Northwind Roasters",
+  "channel_focus": "Paid Social (Meta)",
+  "budget_at_stake": 45000,
+  "target_time_sec": 240,
+  "surface_illusion": "Paid Social conversions doubled overnight after a site update.",
+  "conflict_cards": [
+    {
+      "source": "Meta Ads Manager",
+      "metric": "420 purchases \u00b7 5.60x ROAS",
+      "tone": "warn",
+      "note": "Claims $42,000 rev on Oct 12\u201318"
+    },
+    {
+      "source": "Web Tag Telemetry",
+      "metric": "2.00 pixel fires / order",
+      "tone": "danger",
+      "note": "Started exactly on Oct 12"
+    },
+    {
+      "source": "Stripe Ledger (CFO)",
+      "metric": "210 unique orders \u00b7 $21k",
+      "tone": "ok",
+      "note": "Flat AOV ($100) & 2h lag"
+    }
+  ],
+  "brief": {
+    "channel_name": "#growth-exec",
+    "platform": "Slack",
+    "timestamp": "Oct 19, 2026 \u00b7 09:12 AM",
+    "stakes": "$45,000/mo proposed Meta Ads budget increase",
+    "messages": [
+      {
+        "sender": "Maya Lin",
+        "role": "Head of Growth",
+        "avatar": "ML",
+        "time": "09:12 AM",
+        "text": "Meta Ads just smashed every record! Reported purchases doubled from ~30/day to 60/day (420 purchases this week, 5.6x ROAS!) right after our Oct 12 checkout refresh. I need CFO sign-off by 2 PM to double next month's Meta budget (+$45k)."
+      },
+      {
+        "sender": "David Chen",
+        "role": "CFO",
+        "avatar": "DC",
+        "time": "09:15 AM",
+        "text": "Hold on. I'm staring at our Stripe ledger for Oct 12\u201318. Paid Social settled exactly 210 orders ($21,000) \u2014 completely flat vs. last week. How can Meta claim 420 purchases when our bank account didn't move?"
+      },
+      {
+        "sender": "Maya Lin",
+        "role": "Head of Growth",
+        "avatar": "ML",
+        "time": "09:17 AM",
+        "text": "Maybe that Oct 11 Stripe webhook deploy delayed settlements, or our new Espresso Bundle boosted order size? Attribution team \u2014 check the logs before we lock budget!"
+      }
+    ]
+  },
+  "tabs": [
+    {
+      "id": "ad_platform",
+      "label": "Ad Platform (Meta)",
+      "table_name": "ad_platform",
+      "description": "Daily Meta Ads Manager spend, clicks, and pixel-attributed purchases.",
+      "filter_col": null,
+      "chart": {
+        "type": "dual_line",
+        "title": "Meta Reported Purchases vs. True Stripe Orders (Daily)",
+        "x_key": "date",
+        "series": [
+          {
+            "label": "Meta Reported Purchases",
+            "table": "ad_platform",
+            "y_key": "reported_purchases",
+            "color": "var(--chart-1)"
+          },
+          {
+            "label": "Stripe Unique Orders",
+            "table": "backend_orders",
+            "y_key": "unique_orders",
+            "color": "var(--chart-2)"
+          }
+        ],
+        "highlight_x": "2026-10-12",
+        "highlight_label": "Oct 12 Deploy"
+      },
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "campaign",
+          "label": "Campaign",
+          "type": "text"
+        },
+        {
+          "key": "spend",
+          "label": "Spend",
+          "type": "currency"
+        },
+        {
+          "key": "clicks",
+          "label": "Clicks",
+          "type": "number"
+        },
+        {
+          "key": "reported_purchases",
+          "label": "Reported Purchases",
+          "type": "number"
+        },
+        {
+          "key": "reported_revenue",
+          "label": "Reported Rev",
+          "type": "currency"
+        },
+        {
+          "key": "roas",
+          "label": "ROAS",
+          "type": "roas"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c1_ad_2026-10-08",
+          "date": "2026-10-08",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1050,
+          "clicks": 1173,
+          "reported_purchases": 29,
+          "reported_revenue": 2900.0,
+          "roas": 2.76
+        },
+        {
+          "_id": "c1_ad_2026-10-09",
+          "date": "2026-10-09",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1080,
+          "clicks": 1239,
+          "reported_purchases": 31,
+          "reported_revenue": 3100.0,
+          "roas": 2.87
+        },
+        {
+          "_id": "c1_ad_2026-10-10",
+          "date": "2026-10-10",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1060,
+          "clicks": 1155,
+          "reported_purchases": 30,
+          "reported_revenue": 3000.0,
+          "roas": 2.83
+        },
+        {
+          "_id": "c1_ad_2026-10-11",
+          "date": "2026-10-11",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1070,
+          "clicks": 1169,
+          "reported_purchases": 30,
+          "reported_revenue": 3000.0,
+          "roas": 2.8
+        },
+        {
+          "_id": "c1_ad_2026-10-12",
+          "date": "2026-10-12",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1070,
+          "clicks": 1205,
+          "reported_purchases": 60,
+          "reported_revenue": 6000.0,
+          "roas": 5.61
+        },
+        {
+          "_id": "c1_ad_2026-10-13",
+          "date": "2026-10-13",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1060,
+          "clicks": 1178,
+          "reported_purchases": 58,
+          "reported_revenue": 5800.0,
+          "roas": 5.47
+        },
+        {
+          "_id": "c1_ad_2026-10-14",
+          "date": "2026-10-14",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1090,
+          "clicks": 1249,
+          "reported_purchases": 62,
+          "reported_revenue": 6200.0,
+          "roas": 5.69
+        },
+        {
+          "_id": "c1_ad_2026-10-15",
+          "date": "2026-10-15",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1070,
+          "clicks": 1225,
+          "reported_purchases": 60,
+          "reported_revenue": 6000.0,
+          "roas": 5.61
+        },
+        {
+          "_id": "c1_ad_2026-10-16",
+          "date": "2026-10-16",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1100,
+          "clicks": 1254,
+          "reported_purchases": 64,
+          "reported_revenue": 6400.0,
+          "roas": 5.82
+        },
+        {
+          "_id": "c1_ad_2026-10-17",
+          "date": "2026-10-17",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1040,
+          "clicks": 1154,
+          "reported_purchases": 56,
+          "reported_revenue": 5600.0,
+          "roas": 5.38
+        },
+        {
+          "_id": "c1_ad_2026-10-18",
+          "date": "2026-10-18",
+          "campaign": "Meta_Prospecting_US",
+          "spend": 1070,
+          "clicks": 1226,
+          "reported_purchases": 60,
+          "reported_revenue": 6000.0,
+          "roas": 5.61
+        }
+      ]
+    },
+    {
+      "id": "web_analytics",
+      "label": "Web Analytics",
+      "table_name": "web_analytics",
+      "description": "On-site checkout clicks, thank-you pageviews, and Meta Pixel purchase event counts.",
+      "filter_col": null,
+      "chart": {
+        "type": "dual_line",
+        "title": "Pixel Purchase Fires vs. Thank-You Pageviews",
+        "x_key": "date",
+        "series": [
+          {
+            "label": "Pixel Purchase Fires",
+            "table": "web_analytics",
+            "y_key": "pixel_purchase_fires",
+            "color": "var(--chart-1)"
+          },
+          {
+            "label": "Thank-You Pageviews",
+            "table": "web_analytics",
+            "y_key": "thankyou_pageviews",
+            "color": "var(--chart-3)"
+          }
+        ],
+        "highlight_x": "2026-10-12",
+        "highlight_label": "2.0x Ratio"
+      },
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "sessions",
+          "label": "Sessions",
+          "type": "number"
+        },
+        {
+          "key": "checkout_clicks",
+          "label": "Checkout Clicks",
+          "type": "number"
+        },
+        {
+          "key": "thankyou_pageviews",
+          "label": "Thank-You Views",
+          "type": "number"
+        },
+        {
+          "key": "pixel_purchase_fires",
+          "label": "Pixel Fires",
+          "type": "number"
+        },
+        {
+          "key": "fires_per_thankyou",
+          "label": "Fires / Order",
+          "type": "roas"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c1_web_2026-10-08",
+          "date": "2026-10-08",
+          "sessions": 1103,
+          "checkout_clicks": 29,
+          "thankyou_pageviews": 29,
+          "pixel_purchase_fires": 29,
+          "fires_per_thankyou": 1.0
+        },
+        {
+          "_id": "c1_web_2026-10-09",
+          "date": "2026-10-09",
+          "sessions": 1165,
+          "checkout_clicks": 31,
+          "thankyou_pageviews": 31,
+          "pixel_purchase_fires": 31,
+          "fires_per_thankyou": 1.0
+        },
+        {
+          "_id": "c1_web_2026-10-10",
+          "date": "2026-10-10",
+          "sessions": 1086,
+          "checkout_clicks": 30,
+          "thankyou_pageviews": 30,
+          "pixel_purchase_fires": 30,
+          "fires_per_thankyou": 1.0
+        },
+        {
+          "_id": "c1_web_2026-10-11",
+          "date": "2026-10-11",
+          "sessions": 1099,
+          "checkout_clicks": 30,
+          "thankyou_pageviews": 30,
+          "pixel_purchase_fires": 30,
+          "fires_per_thankyou": 1.0
+        },
+        {
+          "_id": "c1_web_2026-10-12",
+          "date": "2026-10-12",
+          "sessions": 1133,
+          "checkout_clicks": 30,
+          "thankyou_pageviews": 30,
+          "pixel_purchase_fires": 60,
+          "fires_per_thankyou": 2.0
+        },
+        {
+          "_id": "c1_web_2026-10-13",
+          "date": "2026-10-13",
+          "sessions": 1107,
+          "checkout_clicks": 29,
+          "thankyou_pageviews": 29,
+          "pixel_purchase_fires": 58,
+          "fires_per_thankyou": 2.0
+        },
+        {
+          "_id": "c1_web_2026-10-14",
+          "date": "2026-10-14",
+          "sessions": 1174,
+          "checkout_clicks": 31,
+          "thankyou_pageviews": 31,
+          "pixel_purchase_fires": 62,
+          "fires_per_thankyou": 2.0
+        },
+        {
+          "_id": "c1_web_2026-10-15",
+          "date": "2026-10-15",
+          "sessions": 1152,
+          "checkout_clicks": 30,
+          "thankyou_pageviews": 30,
+          "pixel_purchase_fires": 60,
+          "fires_per_thankyou": 2.0
+        },
+        {
+          "_id": "c1_web_2026-10-16",
+          "date": "2026-10-16",
+          "sessions": 1179,
+          "checkout_clicks": 32,
+          "thankyou_pageviews": 32,
+          "pixel_purchase_fires": 64,
+          "fires_per_thankyou": 2.0
+        },
+        {
+          "_id": "c1_web_2026-10-17",
+          "date": "2026-10-17",
+          "sessions": 1085,
+          "checkout_clicks": 28,
+          "thankyou_pageviews": 28,
+          "pixel_purchase_fires": 56,
+          "fires_per_thankyou": 2.0
+        },
+        {
+          "_id": "c1_web_2026-10-18",
+          "date": "2026-10-18",
+          "sessions": 1152,
+          "checkout_clicks": 30,
+          "thankyou_pageviews": 30,
+          "pixel_purchase_fires": 60,
+          "fires_per_thankyou": 2.0
+        }
+      ]
+    },
+    {
+      "id": "backend_orders",
+      "label": "Stripe Orders",
+      "table_name": "backend_orders",
+      "description": "Deduplicated backend payment ledger reconciled to Stripe settlements.",
+      "filter_col": null,
+      "chart": {
+        "type": "bar",
+        "title": "Daily Settled Stripe Revenue ($)",
+        "x_key": "date",
+        "y_key": "gross_revenue",
+        "color": "var(--chart-2)"
+      },
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "utm_source",
+          "label": "UTM Source",
+          "type": "text"
+        },
+        {
+          "key": "unique_orders",
+          "label": "Unique Orders",
+          "type": "number"
+        },
+        {
+          "key": "gross_revenue",
+          "label": "Gross Revenue",
+          "type": "currency"
+        },
+        {
+          "key": "avg_order_value",
+          "label": "AOV",
+          "type": "currency"
+        },
+        {
+          "key": "settlement_lag_hrs",
+          "label": "Lag (hrs)",
+          "type": "number"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c1_ord_2026-10-08",
+          "date": "2026-10-08",
+          "utm_source": "meta_ads",
+          "unique_orders": 29,
+          "gross_revenue": 2900.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-09",
+          "date": "2026-10-09",
+          "utm_source": "meta_ads",
+          "unique_orders": 31,
+          "gross_revenue": 3100.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-10",
+          "date": "2026-10-10",
+          "utm_source": "meta_ads",
+          "unique_orders": 30,
+          "gross_revenue": 3000.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-11",
+          "date": "2026-10-11",
+          "utm_source": "meta_ads",
+          "unique_orders": 30,
+          "gross_revenue": 3000.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-12",
+          "date": "2026-10-12",
+          "utm_source": "meta_ads",
+          "unique_orders": 30,
+          "gross_revenue": 3000.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-13",
+          "date": "2026-10-13",
+          "utm_source": "meta_ads",
+          "unique_orders": 29,
+          "gross_revenue": 2900.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-14",
+          "date": "2026-10-14",
+          "utm_source": "meta_ads",
+          "unique_orders": 31,
+          "gross_revenue": 3100.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-15",
+          "date": "2026-10-15",
+          "utm_source": "meta_ads",
+          "unique_orders": 30,
+          "gross_revenue": 3000.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-16",
+          "date": "2026-10-16",
+          "utm_source": "meta_ads",
+          "unique_orders": 32,
+          "gross_revenue": 3200.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-17",
+          "date": "2026-10-17",
+          "utm_source": "meta_ads",
+          "unique_orders": 28,
+          "gross_revenue": 2800.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        },
+        {
+          "_id": "c1_ord_2026-10-18",
+          "date": "2026-10-18",
+          "utm_source": "meta_ads",
+          "unique_orders": 30,
+          "gross_revenue": 3000.0,
+          "avg_order_value": 100.0,
+          "settlement_lag_hrs": 2
+        }
+      ]
+    },
+    {
+      "id": "release_changelog",
+      "label": "Release Changelog",
+      "table_name": "release_changelog",
+      "description": "Production site, GTM tag manager, and backend webhook deployments.",
+      "filter_col": "team",
+      "chart": null,
+      "columns": [
+        {
+          "key": "deploy_date",
+          "label": "Deploy Date",
+          "type": "text"
+        },
+        {
+          "key": "release_id",
+          "label": "Release",
+          "type": "code"
+        },
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "component",
+          "label": "Component",
+          "type": "text"
+        },
+        {
+          "key": "change_summary",
+          "label": "Change Summary",
+          "type": "text"
+        },
+        {
+          "key": "risk_flag",
+          "label": "Risk",
+          "type": "badge"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c1_rel_415",
+          "deploy_date": "2026-10-08",
+          "release_id": "REL-415",
+          "team": "Brand",
+          "component": "Homepage Hero",
+          "change_summary": "Swapped autumn roast hero banner image and added Espresso Bundle badge.",
+          "risk_flag": "Low"
+        },
+        {
+          "_id": "c1_rel_416",
+          "deploy_date": "2026-10-10",
+          "release_id": "REL-416",
+          "team": "Lifecycle",
+          "component": "Email Footer",
+          "change_summary": "Updated support hours in transactional receipt emails.",
+          "risk_flag": "Low"
+        },
+        {
+          "_id": "c1_rel_417",
+          "deploy_date": "2026-10-11",
+          "release_id": "REL-417",
+          "team": "Backend",
+          "component": "Stripe Webhook",
+          "change_summary": "Added idempotency retry logging for warehouse fulfillment sync (0 dropped payments).",
+          "risk_flag": "Medium"
+        },
+        {
+          "_id": "c1_rel_418",
+          "deploy_date": "2026-10-12",
+          "release_id": "REL-418",
+          "team": "Growth Eng",
+          "component": "GTM / Meta Pixel",
+          "change_summary": "Added Meta Purchase trigger on Checkout Submit click; legacy Thank-You page trigger left active without event_id deduplication.",
+          "risk_flag": "High"
+        },
+        {
+          "_id": "c1_rel_419",
+          "deploy_date": "2026-10-15",
+          "release_id": "REL-419",
+          "team": "Design",
+          "component": "Product Cards",
+          "change_summary": "Adjusted roast-level badge padding on collection pages.",
+          "risk_flag": "Low"
+        },
+        {
+          "_id": "c1_rel_420",
+          "deploy_date": "2026-10-17",
+          "release_id": "REL-420",
+          "team": "Data",
+          "component": "Looker Sync",
+          "change_summary": "Scheduled hourly refresh for warehouse inventory table.",
+          "risk_flag": "Low"
+        }
+      ]
+    }
+  ],
+  "sql_starter_queries": [
+    {
+      "label": "Join Meta Ads vs. Stripe Orders",
+      "sql": "SELECT a.date, a.reported_purchases, b.unique_orders, (a.reported_purchases - b.unique_orders) AS phantom_orders, a.roas AS reported_roas\nFROM ad_platform a\nJOIN backend_orders b ON a.date = b.date\nORDER BY a.date;"
+    },
+    {
+      "label": "Pixel Fires vs. Checkout + Thank-You",
+      "sql": "SELECT date, checkout_clicks, thankyou_pageviews, pixel_purchase_fires, (checkout_clicks + thankyou_pageviews) AS expected_if_double\nFROM web_analytics\nWHERE date >= '2026-10-12';"
+    },
+    {
+      "label": "Inspect Oct 11\u201312 Deploys",
+      "sql": "SELECT deploy_date, release_id, component, risk_flag, change_summary\nFROM release_changelog\nWHERE deploy_date >= '2026-10-11' AND deploy_date <= '2026-10-12';"
+    }
+  ],
+  "solution": {
+    "root_cause": "duplicate_pixel",
+    "executive_call": "pause_budget_audit_gtm",
+    "evidence_groups": [
+      [
+        "c1_ad_2026-10-12",
+        "c1_ad_2026-10-13",
+        "c1_ad_2026-10-14",
+        "c1_ad_2026-10-15",
+        "c1_ad_2026-10-16",
+        "c1_ad_2026-10-17",
+        "c1_ad_2026-10-18",
+        "c1_web_2026-10-12",
+        "c1_web_2026-10-13",
+        "c1_web_2026-10-14",
+        "c1_web_2026-10-15",
+        "c1_web_2026-10-16",
+        "c1_web_2026-10-17",
+        "c1_web_2026-10-18"
+      ],
+      [
+        "c1_ord_2026-10-12",
+        "c1_ord_2026-10-13",
+        "c1_ord_2026-10-14",
+        "c1_ord_2026-10-15",
+        "c1_ord_2026-10-16",
+        "c1_ord_2026-10-17",
+        "c1_ord_2026-10-18",
+        "c1_rel_418"
+      ]
+    ],
+    "nudge_hint": "Compare Meta's daily reported purchases against Stripe's unique orders starting Oct 12 \u2014 notice the exact 2:1 ratio and check what shipped that day.",
+    "evidence_hint": "Pin 1 row showing the 2x pixel/ad inflation on or after Oct 12 AND 1 row proving ground truth (Stripe unique orders on/after Oct 12 or Release REL-418).",
+    "post_mortem": {
+      "claimed_metric_label": "Meta Reported Revenue (Oct 12\u201318)",
+      "claimed_value": 42000,
+      "true_metric_label": "Actual Stripe Revenue (Oct 12\u201318)",
+      "true_value": 21000,
+      "misattributed_label": "Phantom Duplicate Revenue",
+      "misattributed_value": 21000,
+      "true_roas": "2.80x true ROAS (vs. 5.60x reported)",
+      "breakdown": [
+        "On October 12, Growth Eng shipped REL-418 adding a Meta Purchase trigger on Checkout Submit while leaving the legacy Thank-You page trigger active without a shared event_id.",
+        "Every single completed order fired two purchase events (420 reported vs. 210 settled in Stripe), artificially doubling ROAS from 2.8x to 5.6x overnight\u2014while AOV ($100) and settlement lag (2h) proved Maya's bundle & webhook theories wrong.",
+        "In real companies, duplicate pixels are the #1 cause of fake ROAS surges after Tag Manager migrations\u2014always reconcile ad-platform conversions against deduplicated backend order IDs before scaling spend."
+      ]
+    }
+  }
+}

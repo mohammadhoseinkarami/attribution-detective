@@ -1,0 +1,783 @@
+{
+  "id": "case_03",
+  "number": 3,
+  "difficulty": "Medium",
+  "title": "The Silent Mobile Crash",
+  "company": "Luma Skincare",
+  "channel_focus": "Cross-Device Conversion Funnel",
+  "budget_at_stake": 60000,
+  "target_time_sec": 360,
+  "surface_illusion": "CTR rose 25% and CPC dropped 18%, yet total revenue fell 35%.",
+  "conflict_cards": [
+    {
+      "source": "Paid Media Ads",
+      "metric": "+25% CTR \u00b7 -18% CPC",
+      "tone": "ok",
+      "note": "Both Mobile & Desktop improved"
+    },
+    {
+      "source": "iOS Safari Funnel",
+      "metric": "6.2% Start \u2192 0.1% Buy",
+      "tone": "danger",
+      "note": "Desktop (3.2%) & Android (2.4%) normal"
+    },
+    {
+      "source": "Monitoring Alerts",
+      "metric": "0.1% JS errors (Silent!)",
+      "tone": "warn",
+      "note": "No crash logs \u2014 inspect CSS deploys"
+    }
+  ],
+  "brief": {
+    "channel_name": "#revenue-alert",
+    "platform": "Slack",
+    "timestamp": "Nov 06, 2026 \u00b7 08:40 AM",
+    "stakes": "$60,000/mo ad spend cut & creative teardown",
+    "messages": [
+      {
+        "sender": "Marcus Vance",
+        "role": "CMO",
+        "avatar": "MV",
+        "time": "08:40 AM",
+        "text": "Our daily revenue crashed ~35% right after Tuesday's new ad launch (Nov 3)! Yet Meta/TikTok dashboards look amazing \u2014 CTR jumped 25% and CPC dropped 18%. Engineering says Sentry shows zero JS errors, so these new ads must be clickbait. I'm killing the campaign ($60k/mo) at noon."
+      },
+      {
+        "sender": "Priya Nair",
+        "role": "Analytics Lead",
+        "avatar": "PN",
+        "time": "08:44 AM",
+        "text": "Wait! Before you blame the ad creative, check whether conversion fell across every device or silently broke between Checkout Start and Purchase on one browser."
+      }
+    ]
+  },
+  "tabs": [
+    {
+      "id": "ad_platform",
+      "label": "Ad Platform",
+      "table_name": "ad_platform",
+      "description": "Daily paid media CTR, CPC, clicks, and spend split by Mobile vs. Desktop.",
+      "filter_col": "device",
+      "chart": {
+        "type": "dual_line",
+        "title": "Purchase Conversion Rate by Device (%)",
+        "x_key": "date",
+        "series": [
+          {
+            "label": "Desktop (Chrome/Safari)",
+            "table": "web_analytics",
+            "filter": {
+              "device_browser": "Desktop (Chrome/Safari)"
+            },
+            "y_key": "purchase_conv_pct",
+            "color": "var(--chart-2)"
+          },
+          {
+            "label": "Android (Chrome)",
+            "table": "web_analytics",
+            "filter": {
+              "device_browser": "Android (Chrome)"
+            },
+            "y_key": "purchase_conv_pct",
+            "color": "var(--chart-3)"
+          },
+          {
+            "label": "iOS (Safari)",
+            "table": "web_analytics",
+            "filter": {
+              "device_browser": "iOS (Safari)"
+            },
+            "y_key": "purchase_conv_pct",
+            "color": "var(--chart-1)"
+          }
+        ],
+        "highlight_x": "2026-11-03",
+        "highlight_label": "Tue Nov 3 Deploy"
+      },
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "device",
+          "label": "Device",
+          "type": "text"
+        },
+        {
+          "key": "impressions",
+          "label": "Impressions",
+          "type": "number"
+        },
+        {
+          "key": "ctr_pct",
+          "label": "CTR",
+          "type": "percent"
+        },
+        {
+          "key": "cpc",
+          "label": "CPC",
+          "type": "currency"
+        },
+        {
+          "key": "clicks",
+          "label": "Clicks",
+          "type": "number"
+        },
+        {
+          "key": "spend",
+          "label": "Spend",
+          "type": "currency"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c3_ad_2026-11-01_mobile",
+          "date": "2026-11-01",
+          "device": "Mobile",
+          "impressions": 165000,
+          "ctr_pct": 1.6,
+          "cpc": 1.1,
+          "clicks": 2640,
+          "spend": 2904.0
+        },
+        {
+          "_id": "c3_ad_2026-11-01_desktop",
+          "date": "2026-11-01",
+          "device": "Desktop",
+          "impressions": 70000,
+          "ctr_pct": 1.6,
+          "cpc": 1.1,
+          "clicks": 1120,
+          "spend": 1232.0
+        },
+        {
+          "_id": "c3_ad_2026-11-02_mobile",
+          "date": "2026-11-02",
+          "device": "Mobile",
+          "impressions": 165000,
+          "ctr_pct": 1.6,
+          "cpc": 1.1,
+          "clicks": 2640,
+          "spend": 2904.0
+        },
+        {
+          "_id": "c3_ad_2026-11-02_desktop",
+          "date": "2026-11-02",
+          "device": "Desktop",
+          "impressions": 70000,
+          "ctr_pct": 1.6,
+          "cpc": 1.1,
+          "clicks": 1120,
+          "spend": 1232.0
+        },
+        {
+          "_id": "c3_ad_2026-11-03_mobile",
+          "date": "2026-11-03",
+          "device": "Mobile",
+          "impressions": 165000,
+          "ctr_pct": 2.0,
+          "cpc": 0.9,
+          "clicks": 3300,
+          "spend": 2970.0
+        },
+        {
+          "_id": "c3_ad_2026-11-03_desktop",
+          "date": "2026-11-03",
+          "device": "Desktop",
+          "impressions": 70000,
+          "ctr_pct": 2.0,
+          "cpc": 0.9,
+          "clicks": 1400,
+          "spend": 1260.0
+        },
+        {
+          "_id": "c3_ad_2026-11-04_mobile",
+          "date": "2026-11-04",
+          "device": "Mobile",
+          "impressions": 165000,
+          "ctr_pct": 2.0,
+          "cpc": 0.9,
+          "clicks": 3300,
+          "spend": 2970.0
+        },
+        {
+          "_id": "c3_ad_2026-11-04_desktop",
+          "date": "2026-11-04",
+          "device": "Desktop",
+          "impressions": 70000,
+          "ctr_pct": 2.0,
+          "cpc": 0.9,
+          "clicks": 1400,
+          "spend": 1260.0
+        },
+        {
+          "_id": "c3_ad_2026-11-05_mobile",
+          "date": "2026-11-05",
+          "device": "Mobile",
+          "impressions": 165000,
+          "ctr_pct": 2.0,
+          "cpc": 0.9,
+          "clicks": 3300,
+          "spend": 2970.0
+        },
+        {
+          "_id": "c3_ad_2026-11-05_desktop",
+          "date": "2026-11-05",
+          "device": "Desktop",
+          "impressions": 70000,
+          "ctr_pct": 2.0,
+          "cpc": 0.9,
+          "clicks": 1400,
+          "spend": 1260.0
+        }
+      ]
+    },
+    {
+      "id": "web_analytics",
+      "label": "Funnel by Device",
+      "table_name": "web_analytics",
+      "description": "Step-by-step e-commerce funnel rates by device and browser (Nov 1\u20135).",
+      "filter_col": "device_browser",
+      "chart": {
+        "type": "dual_line",
+        "title": "iOS Safari: Checkout Start % vs. Purchase Conv %",
+        "x_key": "date",
+        "series": [
+          {
+            "label": "iOS Checkout Start %",
+            "table": "web_analytics",
+            "filter": {
+              "device_browser": "iOS (Safari)"
+            },
+            "y_key": "checkout_start_pct",
+            "color": "var(--chart-4)"
+          },
+          {
+            "label": "iOS Purchase Conv %",
+            "table": "web_analytics",
+            "filter": {
+              "device_browser": "iOS (Safari)"
+            },
+            "y_key": "purchase_conv_pct",
+            "color": "var(--chart-1)"
+          }
+        ],
+        "highlight_x": "2026-11-03",
+        "highlight_label": "Funnel Cliff"
+      },
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "device_browser",
+          "label": "Device / Browser",
+          "type": "text"
+        },
+        {
+          "key": "sessions",
+          "label": "Sessions",
+          "type": "number"
+        },
+        {
+          "key": "add_to_cart_pct",
+          "label": "Add to Cart",
+          "type": "percent"
+        },
+        {
+          "key": "checkout_start_pct",
+          "label": "Checkout Start",
+          "type": "percent"
+        },
+        {
+          "key": "purchase_conv_pct",
+          "label": "Purchase Conv",
+          "type": "percent"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c3_web_2026-11-01_desktop",
+          "date": "2026-11-01",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "sessions": 1100,
+          "add_to_cart_pct": 10.4,
+          "checkout_start_pct": 5.8,
+          "purchase_conv_pct": 3.2
+        },
+        {
+          "_id": "c3_web_2026-11-01_android",
+          "date": "2026-11-01",
+          "device_browser": "Android (Chrome)",
+          "sessions": 800,
+          "add_to_cart_pct": 9.8,
+          "checkout_start_pct": 5.2,
+          "purchase_conv_pct": 2.4
+        },
+        {
+          "_id": "c3_web_2026-11-01_ios",
+          "date": "2026-11-01",
+          "device_browser": "iOS (Safari)",
+          "sessions": 1800,
+          "add_to_cart_pct": 11.4,
+          "checkout_start_pct": 6.2,
+          "purchase_conv_pct": 3.1
+        },
+        {
+          "_id": "c3_web_2026-11-02_desktop",
+          "date": "2026-11-02",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "sessions": 1100,
+          "add_to_cart_pct": 10.4,
+          "checkout_start_pct": 5.8,
+          "purchase_conv_pct": 3.2
+        },
+        {
+          "_id": "c3_web_2026-11-02_android",
+          "date": "2026-11-02",
+          "device_browser": "Android (Chrome)",
+          "sessions": 800,
+          "add_to_cart_pct": 9.8,
+          "checkout_start_pct": 5.2,
+          "purchase_conv_pct": 2.4
+        },
+        {
+          "_id": "c3_web_2026-11-02_ios",
+          "date": "2026-11-02",
+          "device_browser": "iOS (Safari)",
+          "sessions": 1800,
+          "add_to_cart_pct": 11.4,
+          "checkout_start_pct": 6.2,
+          "purchase_conv_pct": 3.1
+        },
+        {
+          "_id": "c3_web_2026-11-03_desktop",
+          "date": "2026-11-03",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "sessions": 1250,
+          "add_to_cart_pct": 10.4,
+          "checkout_start_pct": 5.8,
+          "purchase_conv_pct": 3.2
+        },
+        {
+          "_id": "c3_web_2026-11-03_android",
+          "date": "2026-11-03",
+          "device_browser": "Android (Chrome)",
+          "sessions": 920,
+          "add_to_cart_pct": 9.8,
+          "checkout_start_pct": 5.2,
+          "purchase_conv_pct": 2.4
+        },
+        {
+          "_id": "c3_web_2026-11-03_ios",
+          "date": "2026-11-03",
+          "device_browser": "iOS (Safari)",
+          "sessions": 2050,
+          "add_to_cart_pct": 11.4,
+          "checkout_start_pct": 6.2,
+          "purchase_conv_pct": 0.1
+        },
+        {
+          "_id": "c3_web_2026-11-04_desktop",
+          "date": "2026-11-04",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "sessions": 1250,
+          "add_to_cart_pct": 10.4,
+          "checkout_start_pct": 5.8,
+          "purchase_conv_pct": 3.2
+        },
+        {
+          "_id": "c3_web_2026-11-04_android",
+          "date": "2026-11-04",
+          "device_browser": "Android (Chrome)",
+          "sessions": 920,
+          "add_to_cart_pct": 9.8,
+          "checkout_start_pct": 5.2,
+          "purchase_conv_pct": 2.4
+        },
+        {
+          "_id": "c3_web_2026-11-04_ios",
+          "date": "2026-11-04",
+          "device_browser": "iOS (Safari)",
+          "sessions": 2050,
+          "add_to_cart_pct": 11.4,
+          "checkout_start_pct": 6.2,
+          "purchase_conv_pct": 0.1
+        },
+        {
+          "_id": "c3_web_2026-11-05_desktop",
+          "date": "2026-11-05",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "sessions": 1250,
+          "add_to_cart_pct": 10.4,
+          "checkout_start_pct": 5.8,
+          "purchase_conv_pct": 3.2
+        },
+        {
+          "_id": "c3_web_2026-11-05_android",
+          "date": "2026-11-05",
+          "device_browser": "Android (Chrome)",
+          "sessions": 920,
+          "add_to_cart_pct": 9.8,
+          "checkout_start_pct": 5.2,
+          "purchase_conv_pct": 2.4
+        },
+        {
+          "_id": "c3_web_2026-11-05_ios",
+          "date": "2026-11-05",
+          "device_browser": "iOS (Safari)",
+          "sessions": 2050,
+          "add_to_cart_pct": 11.4,
+          "checkout_start_pct": 6.2,
+          "purchase_conv_pct": 0.1
+        }
+      ]
+    },
+    {
+      "id": "backend_orders",
+      "label": "Orders by Device",
+      "table_name": "backend_orders",
+      "description": "Backend completed orders, abandoned checkouts, and frontend JS error rate.",
+      "filter_col": "device_browser",
+      "chart": {
+        "type": "dual_line",
+        "title": "Daily Revenue: Desktop vs. iOS Safari ($)",
+        "x_key": "date",
+        "series": [
+          {
+            "label": "Desktop Revenue",
+            "table": "backend_orders",
+            "filter": {
+              "device_browser": "Desktop (Chrome/Safari)"
+            },
+            "y_key": "revenue",
+            "color": "var(--chart-2)"
+          },
+          {
+            "label": "iOS Safari Revenue",
+            "table": "backend_orders",
+            "filter": {
+              "device_browser": "iOS (Safari)"
+            },
+            "y_key": "revenue",
+            "color": "var(--chart-1)"
+          }
+        ],
+        "highlight_x": "2026-11-03",
+        "highlight_label": "iOS Collapse"
+      },
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "device_browser",
+          "label": "Device / Browser",
+          "type": "text"
+        },
+        {
+          "key": "orders",
+          "label": "Orders",
+          "type": "number"
+        },
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "type": "currency"
+        },
+        {
+          "key": "abandoned_checkouts",
+          "label": "Abandoned",
+          "type": "number"
+        },
+        {
+          "key": "js_error_pct",
+          "label": "JS Errors",
+          "type": "percent"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c3_ord_2026-11-01_desktop",
+          "date": "2026-11-01",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "orders": 35,
+          "revenue": 2625.0,
+          "abandoned_checkouts": 29,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-01_android",
+          "date": "2026-11-01",
+          "device_browser": "Android (Chrome)",
+          "orders": 19,
+          "revenue": 1425.0,
+          "abandoned_checkouts": 23,
+          "js_error_pct": 0.2
+        },
+        {
+          "_id": "c3_ord_2026-11-01_ios",
+          "date": "2026-11-01",
+          "device_browser": "iOS (Safari)",
+          "orders": 56,
+          "revenue": 4200.0,
+          "abandoned_checkouts": 56,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-02_desktop",
+          "date": "2026-11-02",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "orders": 35,
+          "revenue": 2625.0,
+          "abandoned_checkouts": 29,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-02_android",
+          "date": "2026-11-02",
+          "device_browser": "Android (Chrome)",
+          "orders": 19,
+          "revenue": 1425.0,
+          "abandoned_checkouts": 23,
+          "js_error_pct": 0.2
+        },
+        {
+          "_id": "c3_ord_2026-11-02_ios",
+          "date": "2026-11-02",
+          "device_browser": "iOS (Safari)",
+          "orders": 56,
+          "revenue": 4200.0,
+          "abandoned_checkouts": 56,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-03_desktop",
+          "date": "2026-11-03",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "orders": 40,
+          "revenue": 3000.0,
+          "abandoned_checkouts": 32,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-03_android",
+          "date": "2026-11-03",
+          "device_browser": "Android (Chrome)",
+          "orders": 22,
+          "revenue": 1650.0,
+          "abandoned_checkouts": 26,
+          "js_error_pct": 0.2
+        },
+        {
+          "_id": "c3_ord_2026-11-03_ios",
+          "date": "2026-11-03",
+          "device_browser": "iOS (Safari)",
+          "orders": 2,
+          "revenue": 150.0,
+          "abandoned_checkouts": 125,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-04_desktop",
+          "date": "2026-11-04",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "orders": 40,
+          "revenue": 3000.0,
+          "abandoned_checkouts": 32,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-04_android",
+          "date": "2026-11-04",
+          "device_browser": "Android (Chrome)",
+          "orders": 22,
+          "revenue": 1650.0,
+          "abandoned_checkouts": 26,
+          "js_error_pct": 0.2
+        },
+        {
+          "_id": "c3_ord_2026-11-04_ios",
+          "date": "2026-11-04",
+          "device_browser": "iOS (Safari)",
+          "orders": 2,
+          "revenue": 150.0,
+          "abandoned_checkouts": 125,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-05_desktop",
+          "date": "2026-11-05",
+          "device_browser": "Desktop (Chrome/Safari)",
+          "orders": 40,
+          "revenue": 3000.0,
+          "abandoned_checkouts": 32,
+          "js_error_pct": 0.1
+        },
+        {
+          "_id": "c3_ord_2026-11-05_android",
+          "date": "2026-11-05",
+          "device_browser": "Android (Chrome)",
+          "orders": 22,
+          "revenue": 1650.0,
+          "abandoned_checkouts": 26,
+          "js_error_pct": 0.2
+        },
+        {
+          "_id": "c3_ord_2026-11-05_ios",
+          "date": "2026-11-05",
+          "device_browser": "iOS (Safari)",
+          "orders": 2,
+          "revenue": 150.0,
+          "abandoned_checkouts": 125,
+          "js_error_pct": 0.1
+        }
+      ]
+    },
+    {
+      "id": "release_changelog",
+      "label": "Release Changelog",
+      "table_name": "release_changelog",
+      "description": "Engineering deploys across frontend CSS, payments, and analytics.",
+      "filter_col": "team",
+      "chart": null,
+      "columns": [
+        {
+          "key": "deploy_date",
+          "label": "Deploy Date",
+          "type": "text"
+        },
+        {
+          "key": "release_id",
+          "label": "Release",
+          "type": "code"
+        },
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "component",
+          "label": "Component",
+          "type": "text"
+        },
+        {
+          "key": "change_summary",
+          "label": "Change Summary",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "label": "QA Status",
+          "type": "badge"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c3_rel_889",
+          "deploy_date": "2026-11-01",
+          "release_id": "REL-889",
+          "team": "Payments",
+          "component": "Stripe SDK",
+          "change_summary": "Rotated webhook signing secret; zero payment API errors observed.",
+          "status": "Verified"
+        },
+        {
+          "_id": "c3_rel_890",
+          "deploy_date": "2026-11-02",
+          "release_id": "REL-890",
+          "team": "Creative Ops",
+          "component": "Ad Creative",
+          "change_summary": "Pre-loaded Winter Hydration video creatives for Nov 3 launch across Mobile & Desktop.",
+          "status": "Verified"
+        },
+        {
+          "_id": "c3_rel_892",
+          "deploy_date": "2026-11-03",
+          "release_id": "REL-892",
+          "team": "Web Frontend",
+          "component": "Checkout CSS",
+          "change_summary": "Deployed sticky bottom Holiday Promo banner (z-index: 9999) on viewports < 430px; untested on iOS Safari safe-area.",
+          "status": "Unverified"
+        },
+        {
+          "_id": "c3_rel_893",
+          "deploy_date": "2026-11-04",
+          "release_id": "REL-893",
+          "team": "Fulfillment",
+          "component": "Shipping Calc",
+          "change_summary": "Updated USPS Ground holiday delivery estimate badge text.",
+          "status": "Verified"
+        },
+        {
+          "_id": "c3_rel_894",
+          "deploy_date": "2026-11-05",
+          "release_id": "REL-894",
+          "team": "Data",
+          "component": "GA4 Events",
+          "change_summary": "Added scroll_75 custom event on blog articles.",
+          "status": "Verified"
+        }
+      ]
+    }
+  ],
+  "sql_starter_queries": [
+    {
+      "label": "Conversion Rate by Device Before vs. After Nov 3",
+      "sql": "SELECT device_browser, date, sessions, checkout_start_pct, purchase_conv_pct\nFROM web_analytics\nWHERE date >= '2026-11-02'\nORDER BY device_browser, date;"
+    },
+    {
+      "label": "Abandoned Checkouts vs. Orders on iOS Safari",
+      "sql": "SELECT date, orders, revenue, abandoned_checkouts, js_error_pct\nFROM backend_orders\nWHERE device_browser = 'iOS (Safari)'\nORDER BY date;"
+    },
+    {
+      "label": "Find Unverified Releases on Nov 3",
+      "sql": "SELECT deploy_date, release_id, component, status, change_summary\nFROM release_changelog\nWHERE status != 'Verified';"
+    }
+  ],
+  "solution": {
+    "root_cause": "mobile_checkout_break",
+    "executive_call": "hotfix_ios_checkout",
+    "evidence_groups": [
+      [
+        "c3_web_2026-11-03_ios",
+        "c3_web_2026-11-04_ios",
+        "c3_web_2026-11-05_ios",
+        "c3_ord_2026-11-03_ios",
+        "c3_ord_2026-11-04_ios",
+        "c3_ord_2026-11-05_ios"
+      ],
+      [
+        "c3_rel_892",
+        "c3_web_2026-11-03_desktop",
+        "c3_web_2026-11-04_desktop",
+        "c3_web_2026-11-05_desktop",
+        "c3_ord_2026-11-03_desktop",
+        "c3_ord_2026-11-04_desktop",
+        "c3_ord_2026-11-05_desktop"
+      ]
+    ],
+    "nudge_hint": "Compare Desktop & Android conversion against iOS Safari on Nov 3 \u2014 iOS shoppers still reach Checkout Start (6.2%) normally, then vanish right before Purchase.",
+    "evidence_hint": "Pin 1 row showing iOS Safari's checkout crash (0.1% conv or collapsed orders on Nov 3\u20135) AND 1 row proving it's a frontend deploy (REL-892) or healthy Desktop control.",
+    "post_mortem": {
+      "claimed_metric_label": "Daily Revenue Before Nov 3",
+      "claimed_value": 8250,
+      "true_metric_label": "Daily Revenue After CSS Bug",
+      "true_value": 4800,
+      "misattributed_label": "Revenue Lost to Hidden Button (3 days)",
+      "misattributed_value": 13950,
+      "true_roas": "New ad creative actually boosted Desktop/Android orders +14%",
+      "breakdown": [
+        "The new ad creative was actually working brilliantly\u2014Desktop conversion held steady at 3.2% and Android held at 2.4% with +14% higher order volume.",
+        "On Tuesday Nov 3, REL-892 shipped a sticky holiday promo banner (z-index: 9999) that overlapped the fixed 'Pay Now' button on iOS Safari viewports, collapsing iOS conversion from 3.1% to 0.1% with zero JS exceptions.",
+        "Never blame ad traffic quality for a sudden conversion crash before segmenting the funnel by device, browser, and recent CSS/UI releases\u2014visual blockers never trigger backend or JS error alerts."
+      ]
+    }
+  }
+}

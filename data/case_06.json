@@ -1,0 +1,530 @@
+{
+  "id": "case_06",
+  "number": 6,
+  "difficulty": "Boss",
+  "title": "The Affiliate Heist",
+  "company": "PeakGear Outdoors",
+  "channel_focus": "Multi-Touch Clickstream & Affiliates",
+  "budget_at_stake": 110000,
+  "target_time_sec": 480,
+  "surface_illusion": "Affiliate channel revenue tripled in Q4, blowing past every target.",
+  "conflict_cards": [
+    {
+      "source": "Affiliate Network",
+      "metric": "$144k Q4 rev (3.0x lift)",
+      "tone": "warn",
+      "note": "88% from 2 coupon extensions (14\u201317s)"
+    },
+    {
+      "source": "Clickstream Paths",
+      "metric": "Override at /checkout#promo",
+      "tone": "danger",
+      "note": "Entry was Paid Search / VIP Email"
+    },
+    {
+      "source": "Paid Search & Email",
+      "metric": "-35% last-click orders",
+      "tone": "danger",
+      "note": "Despite +30% bids & PEAK20 email"
+    }
+  ],
+  "brief": {
+    "channel_name": "#q4-war-room",
+    "platform": "Slack",
+    "timestamp": "Dec 04, 2026 \u00b7 04:05 PM",
+    "stakes": "$110,000 Q4 affiliate commission payout + VIP tier",
+    "messages": [
+      {
+        "sender": "Chloe Bennett",
+        "role": "Partnerships Lead",
+        "avatar": "CB",
+        "time": "04:05 PM",
+        "text": "Affiliates are carrying Q4! Channel revenue tripled from $48k to $144k/mo \u2014 SaveMax Coupon Toolbar alone brought in $98,400! Finance just needs our final OK to wire $110k in Q4 commissions and upgrade them to our VIP payout tier."
+      },
+      {
+        "sender": "Omar Haddad",
+        "role": "Head of Performance",
+        "avatar": "OH",
+        "time": "04:08 PM",
+        "text": "Hold that wire transfer! Paid Search (+30% bids) and VIP Email (PEAK20) drove record high-intent traffic this month, yet our last-click revenue mysteriously collapsed by ~35%. Someone is poaching our buyers at the finish line."
+      }
+    ]
+  },
+  "tabs": [
+    {
+      "id": "ad_platform",
+      "label": "Affiliate Partners",
+      "table_name": "ad_platform",
+      "description": "Q4 affiliate partner orders, commissions owed, and average seconds from click to purchase.",
+      "filter_col": "partner_type",
+      "chart": {
+        "type": "bar",
+        "title": "Attributed Q4 Revenue by Affiliate Partner ($)",
+        "x_key": "partner_name",
+        "y_key": "attributed_revenue",
+        "color": "var(--chart-1)"
+      },
+      "columns": [
+        {
+          "key": "partner_name",
+          "label": "Partner",
+          "type": "text"
+        },
+        {
+          "key": "partner_type",
+          "label": "Type",
+          "type": "badge"
+        },
+        {
+          "key": "monthly_clicks",
+          "label": "Clicks",
+          "type": "number"
+        },
+        {
+          "key": "attributed_orders",
+          "label": "Orders",
+          "type": "number"
+        },
+        {
+          "key": "attributed_revenue",
+          "label": "Revenue",
+          "type": "currency"
+        },
+        {
+          "key": "commission_owed",
+          "label": "Commission",
+          "type": "currency"
+        },
+        {
+          "key": "avg_click_to_buy_sec",
+          "label": "Click\u2192Buy (s)",
+          "type": "number"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c6_ad_savemax",
+          "partner_name": "SaveMax Coupon Toolbar",
+          "partner_type": "Browser Extension",
+          "monthly_clicks": 1920,
+          "attributed_orders": 820,
+          "attributed_revenue": 98400,
+          "commission_owed": 78720,
+          "avg_click_to_buy_sec": 14
+        },
+        {
+          "_id": "c6_ad_dealsnap",
+          "partner_name": "DealSnap Extension",
+          "partner_type": "Browser Extension",
+          "monthly_clicks": 610,
+          "attributed_orders": 236,
+          "attributed_revenue": 28320,
+          "commission_owed": 22656,
+          "avg_click_to_buy_sec": 17
+        },
+        {
+          "_id": "c6_ad_trail",
+          "partner_name": "TrailReview Magazine",
+          "partner_type": "Content / Review",
+          "monthly_clicks": 4850,
+          "attributed_orders": 78,
+          "attributed_revenue": 9360,
+          "commission_owed": 4680,
+          "avg_click_to_buy_sec": 2640
+        },
+        {
+          "_id": "c6_ad_alpine",
+          "partner_name": "AlpineGearBlog",
+          "partner_type": "Content / Review",
+          "monthly_clicks": 2910,
+          "attributed_orders": 44,
+          "attributed_revenue": 5280,
+          "commission_owed": 2640,
+          "avg_click_to_buy_sec": 1980
+        },
+        {
+          "_id": "c6_ad_outdoor",
+          "partner_name": "OutdoorLab YouTube",
+          "partner_type": "Creator / Video",
+          "monthly_clicks": 1840,
+          "attributed_orders": 22,
+          "attributed_revenue": 2640,
+          "commission_owed": 1320,
+          "avg_click_to_buy_sec": 3420
+        }
+      ]
+    },
+    {
+      "id": "web_analytics",
+      "label": "Session Paths",
+      "table_name": "web_analytics",
+      "description": "Raw multi-touch session journeys comparing entry channel vs. final-touch override.",
+      "filter_col": "entry_channel",
+      "chart": {
+        "type": "bar",
+        "title": "Seconds Between Affiliate Click & Purchase (Sample Sessions)",
+        "x_key": "session_id",
+        "y_key": "sec_before_buy",
+        "color": "var(--chart-4)"
+      },
+      "columns": [
+        {
+          "key": "session_id",
+          "label": "Session",
+          "type": "code"
+        },
+        {
+          "key": "customer_type",
+          "label": "Customer",
+          "type": "text"
+        },
+        {
+          "key": "entry_channel",
+          "label": "Entry Channel",
+          "type": "text"
+        },
+        {
+          "key": "final_touch_source",
+          "label": "Final-Touch Source",
+          "type": "text"
+        },
+        {
+          "key": "trigger_page",
+          "label": "Trigger Page",
+          "type": "code"
+        },
+        {
+          "key": "sec_before_buy",
+          "label": "Sec Before Buy",
+          "type": "number"
+        },
+        {
+          "key": "order_value",
+          "label": "Order $",
+          "type": "currency"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c6_ses_901",
+          "session_id": "SES-84901",
+          "customer_type": "Returning",
+          "entry_channel": "Paid Search",
+          "final_touch_source": "SaveMax Coupon Toolbar",
+          "trigger_page": "/checkout#promo",
+          "sec_before_buy": 13,
+          "order_value": 120
+        },
+        {
+          "_id": "c6_ses_902",
+          "session_id": "SES-84902",
+          "customer_type": "Returning",
+          "entry_channel": "Email (VIP Promo)",
+          "final_touch_source": "SaveMax Coupon Toolbar",
+          "trigger_page": "/checkout#promo",
+          "sec_before_buy": 15,
+          "order_value": 145
+        },
+        {
+          "_id": "c6_ses_903",
+          "session_id": "SES-84903",
+          "customer_type": "New",
+          "entry_channel": "Affiliate: TrailReview",
+          "final_touch_source": "TrailReview Magazine",
+          "trigger_page": "/jackets/apex-shell",
+          "sec_before_buy": 2510,
+          "order_value": 180
+        },
+        {
+          "_id": "c6_ses_904",
+          "session_id": "SES-84904",
+          "customer_type": "Returning",
+          "entry_channel": "Paid Search",
+          "final_touch_source": "DealSnap Extension",
+          "trigger_page": "/checkout#promo",
+          "sec_before_buy": 16,
+          "order_value": 110
+        },
+        {
+          "_id": "c6_ses_905",
+          "session_id": "SES-84905",
+          "customer_type": "Returning",
+          "entry_channel": "Email (VIP Promo)",
+          "final_touch_source": "SaveMax Coupon Toolbar",
+          "trigger_page": "/checkout#promo",
+          "sec_before_buy": 12,
+          "order_value": 95
+        },
+        {
+          "_id": "c6_ses_906",
+          "session_id": "SES-84906",
+          "customer_type": "Returning",
+          "entry_channel": "Direct / Bookmark",
+          "final_touch_source": "SaveMax Coupon Toolbar",
+          "trigger_page": "/checkout#promo",
+          "sec_before_buy": 14,
+          "order_value": 130
+        },
+        {
+          "_id": "c6_ses_907",
+          "session_id": "SES-84907",
+          "customer_type": "New",
+          "entry_channel": "Affiliate: AlpineGearBlog",
+          "final_touch_source": "AlpineGearBlog",
+          "trigger_page": "/boots/ridge-gtx",
+          "sec_before_buy": 1890,
+          "order_value": 160
+        },
+        {
+          "_id": "c6_ses_908",
+          "session_id": "SES-84908",
+          "customer_type": "Returning",
+          "entry_channel": "Paid Search",
+          "final_touch_source": "SaveMax Coupon Toolbar",
+          "trigger_page": "/checkout#promo",
+          "sec_before_buy": 15,
+          "order_value": 115
+        },
+        {
+          "_id": "c6_ses_909",
+          "session_id": "SES-84909",
+          "customer_type": "Returning",
+          "entry_channel": "Email (VIP Promo)",
+          "final_touch_source": "DealSnap Extension",
+          "trigger_page": "/checkout#promo",
+          "sec_before_buy": 18,
+          "order_value": 125
+        },
+        {
+          "_id": "c6_ses_910",
+          "session_id": "SES-84910",
+          "customer_type": "Returning",
+          "entry_channel": "Paid Search",
+          "final_touch_source": "SaveMax Coupon Toolbar",
+          "trigger_page": "/checkout#promo",
+          "sec_before_buy": 14,
+          "order_value": 140
+        }
+      ]
+    },
+    {
+      "id": "backend_orders",
+      "label": "Channel Mix (Q3 vs Q4)",
+      "table_name": "backend_orders",
+      "description": "Last-click order shift, returning customer %, and promo-code box interaction rate.",
+      "filter_col": null,
+      "chart": {
+        "type": "bar",
+        "title": "Promo-Box Opened Rate (%) by Attributed Channel",
+        "x_key": "channel",
+        "y_key": "promo_box_opened_pct",
+        "color": "var(--chart-2)"
+      },
+      "columns": [
+        {
+          "key": "channel",
+          "label": "Channel",
+          "type": "text"
+        },
+        {
+          "key": "q3_orders",
+          "label": "Q3 Orders",
+          "type": "number"
+        },
+        {
+          "key": "q4_orders",
+          "label": "Q4 Orders",
+          "type": "number"
+        },
+        {
+          "key": "returning_cust_pct",
+          "label": "Returning %",
+          "type": "percent"
+        },
+        {
+          "key": "promo_box_opened_pct",
+          "label": "Promo Box %",
+          "type": "percent"
+        },
+        {
+          "key": "last_click_revenue",
+          "label": "Q4 Last-Click $",
+          "type": "currency"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c6_ord_ext",
+          "channel": "Affiliate (Coupon Extensions)",
+          "q3_orders": 240,
+          "q4_orders": 1056,
+          "returning_cust_pct": 88.4,
+          "promo_box_opened_pct": 99.2,
+          "last_click_revenue": 126720
+        },
+        {
+          "_id": "c6_ord_content",
+          "channel": "Affiliate (Content & Creators)",
+          "q3_orders": 160,
+          "q4_orders": 144,
+          "returning_cust_pct": 21.5,
+          "promo_box_opened_pct": 18.0,
+          "last_click_revenue": 17280
+        },
+        {
+          "_id": "c6_ord_search",
+          "channel": "Paid Search",
+          "q3_orders": 1180,
+          "q4_orders": 790,
+          "returning_cust_pct": 34.0,
+          "promo_box_opened_pct": 14.2,
+          "last_click_revenue": 94800
+        },
+        {
+          "_id": "c6_ord_email",
+          "channel": "Email (VIP & Retention)",
+          "q3_orders": 960,
+          "q4_orders": 610,
+          "returning_cust_pct": 91.0,
+          "promo_box_opened_pct": 12.8,
+          "last_click_revenue": 73200
+        },
+        {
+          "_id": "c6_ord_organic",
+          "channel": "Organic & Direct",
+          "q3_orders": 890,
+          "q4_orders": 840,
+          "returning_cust_pct": 62.0,
+          "promo_box_opened_pct": 16.5,
+          "last_click_revenue": 100800
+        }
+      ]
+    },
+    {
+      "id": "release_changelog",
+      "label": "Checkout Audit Log",
+      "table_name": "release_changelog",
+      "description": "Recent promo UX, attribution tag, and Q4 campaign changes.",
+      "filter_col": "team",
+      "chart": null,
+      "columns": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text"
+        },
+        {
+          "key": "audit_id",
+          "label": "Audit ID",
+          "type": "code"
+        },
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "text"
+        },
+        {
+          "key": "component",
+          "label": "Component",
+          "type": "text"
+        },
+        {
+          "key": "change_summary",
+          "label": "Change Summary",
+          "type": "text"
+        },
+        {
+          "key": "risk_flag",
+          "label": "Risk",
+          "type": "badge"
+        }
+      ],
+      "rows": [
+        {
+          "_id": "c6_aud_899",
+          "date": "2026-10-05",
+          "audit_id": "AUD-899",
+          "team": "Merch",
+          "component": "Q4 Promo Calendar",
+          "change_summary": "Enabled site-wide 'Have a Promo Code?' input box expanded by default on /checkout.",
+          "risk_flag": "Medium"
+        },
+        {
+          "_id": "c6_aud_900",
+          "date": "2026-10-14",
+          "audit_id": "AUD-900",
+          "team": "Performance",
+          "component": "Google Ads",
+          "change_summary": "Increased Q4 Paid Search winter jacket bids by +30%.",
+          "risk_flag": "Low"
+        },
+        {
+          "_id": "c6_aud_901",
+          "date": "2026-10-20",
+          "audit_id": "AUD-901",
+          "team": "Partnerships",
+          "component": "Affiliate Tracking Tag",
+          "change_summary": "Migrated affiliate network pixel to unrestricted Last-Click Override; browser extensions firing background click redirects on /checkout now overwrite Paid Search & Email cookies.",
+          "risk_flag": "High"
+        },
+        {
+          "_id": "c6_aud_902",
+          "date": "2026-11-12",
+          "audit_id": "AUD-902",
+          "team": "Retention",
+          "component": "VIP Email",
+          "change_summary": "Sent Q4 Early Access promo code PEAK20 to 85,000 returning customers.",
+          "risk_flag": "Low"
+        }
+      ]
+    }
+  ],
+  "sql_starter_queries": [
+    {
+      "label": "Partners with Short Click-to-Buy Times",
+      "sql": "SELECT partner_name, partner_type, attributed_orders, attributed_revenue, commission_owed, avg_click_to_buy_sec\nFROM ad_platform\nORDER BY avg_click_to_buy_sec ASC;"
+    },
+    {
+      "label": "Hijacked Sessions at /checkout#promo",
+      "sql": "SELECT entry_channel, final_touch_source, COUNT(*) AS sessions, ROUND(AVG(sec_before_buy), 1) AS avg_sec\nFROM web_analytics\nWHERE trigger_page = '/checkout#promo'\nGROUP BY entry_channel, final_touch_source;"
+    }
+  ],
+  "solution": {
+    "root_cause": "affiliate_hijacking",
+    "executive_call": "strip_extension_affiliates",
+    "evidence_groups": [
+      [
+        "c6_ad_savemax",
+        "c6_ad_dealsnap",
+        "c6_ord_ext"
+      ],
+      [
+        "c6_ses_901",
+        "c6_ses_902",
+        "c6_ses_904",
+        "c6_ses_905",
+        "c6_ses_906",
+        "c6_ses_908",
+        "c6_ses_909",
+        "c6_ses_910",
+        "c6_aud_901"
+      ]
+    ],
+    "nudge_hint": "Compare SaveMax/DealSnap's 14\u201317 second click-to-buy time against real review blogs (33\u201357 minutes), then trace where those sessions entered and what triggered at /checkout#promo.",
+    "evidence_hint": "Pin 1 row showing coupon extension anomaly (SaveMax/DealSnap 14\u201317s click-to-buy or 88.4% returning / 99.2% promo box) AND 1 row proving checkout cookie override (a /checkout#promo hijacked session or AUD-901).",
+    "post_mortem": {
+      "claimed_metric_label": "Affiliate Claimed Q4 Revenue",
+      "claimed_value": 144000,
+      "true_metric_label": "True Content & Creator Affiliate Rev",
+      "true_value": 17280,
+      "misattributed_label": "Last-Click Hijacked Revenue (88%)",
+      "misattributed_value": 126720,
+      "true_roas": "Saved $101,376+ in fraudulent extension commissions",
+      "breakdown": [
+        "After AUD-901 enabled unrestricted last-click override, browser coupon extensions (SaveMax & DealSnap) auto-fired affiliate cookies the moment shoppers opened the /checkout#promo box\u2014just 14\u201317 seconds before buying.",
+        "88% of 'affiliate' revenue ($126,720) came from returning customers who started on Paid Search or VIP Email and were already paying; legitimate review blogs averaged 33\u201357 minutes from click to purchase.",
+        "In e-commerce, unchecked coupon extensions act as a hidden tax on your best customers\u2014always enforce 'stand-down' rules that block affiliate overrides once a user reaches checkout."
+      ]
+    }
+  }
+}
